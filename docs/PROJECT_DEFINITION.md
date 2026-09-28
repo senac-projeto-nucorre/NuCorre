@@ -50,7 +50,7 @@ ENTIDADE_A (1) -------- (N) ENTIDADE_B
 
 ## Links
 
-- Figma:
+- Figma:https://www.figma.com/design/ZG4zLBUuGAgN3VFK4qVqpQ/Projeto-Integrador---Nu-Corre?node-id=43-35&p=f&t=pQOGYbSd5CFHMtY8-0
 - Board:
 - Organization:
-- Repositório:
+- Repositório:https://github.com/senac-projeto-nucorre

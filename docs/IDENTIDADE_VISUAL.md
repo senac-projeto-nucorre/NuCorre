@@ -28,9 +28,9 @@ frontend/assets/logos/
 ## Tipografia
 
 **Títulos:**
-
+Anton
 **Textos:**
-
+Montserrat
 **Botões/interface:**
 
 ## Componentes definidos no Figma
