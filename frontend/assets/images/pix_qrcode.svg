@@ -1,0 +1,24 @@
+<svg width="260" height="260" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <rect width="29" height="29" fill="#FFFFFF"/>
+  <!-- Top-left finder -->
+  <rect x="2" y="2" width="7" height="7" fill="#050505"/>
+  <rect x="3" y="3" width="5" height="5" fill="#FFFFFF"/>
+  <rect x="4" y="4" width="3" height="3" fill="#050505"/>
+  <!-- Top-right finder -->
+  <rect x="20" y="2" width="7" height="7" fill="#050505"/>
+  <rect x="21" y="3" width="5" height="5" fill="#FFFFFF"/>
+  <rect x="22" y="4" width="3" height="3" fill="#050505"/>
+  <!-- Bottom-left finder -->
+  <rect x="2" y="20" width="7" height="7" fill="#050505"/>
+  <rect x="3" y="21" width="5" height="5" fill="#FFFFFF"/>
+  <rect x="4" y="22" width="3" height="3" fill="#050505"/>
+  <!-- Timing & alignment -->
+  <rect x="10" y="6" width="1" height="1" fill="#050505"/><rect x="12" y="6" width="1" height="1" fill="#050505"/>
+  <rect x="14" y="6" width="1" height="1" fill="#050505"/><rect x="16" y="6" width="1" height="1" fill="#050505"/>
+  <rect x="18" y="6" width="1" height="1" fill="#050505"/>
+  <rect x="6" y="10" width="1" height="1" fill="#050505"/><rect x="6" y="12" width="1" height="1" fill="#050505"/>
+  <rect x="6" y="14" width="1" height="1" fill="#050505"/><rect x="6" y="16" width="1" height="1" fill="#050505"/>
+  <rect x="6" y="18" width="1" height="1" fill="#050505"/>
+  <!-- Data modules -->
+  <path fill="#050505" d="M11 2h2v2h-2zM15 2h3v1h-3zM12 4h1v2h-1zM15 4h2v1h-2zM11 8h3v2h-3zM16 8h2v3h-2zM2 10h2v2H2zM8 10h3v1H8zM13 10h2v2h-2zM19 10h2v1h-2zM23 10h4v2h-4zM3 12h2v3H3zM9 12h3v2H9zM15 12h3v2h-3zM20 12h2v3h-2zM24 13h3v2h-3zM8 15h2v3H8zM12 15h4v2h-4zM18 15h1v3h-1zM22 15h2v2h-2zM2 16h3v2H2zM10 18h2v2h-2zM14 18h3v1h-3zM20 18h3v2h-3zM25 18h2v3h-2zM11 20h2v2h-2zM15 20h2v3h-2zM19 20h2v2h-2zM23 21h2v2h-2zM10 23h3v2h-3zM14 24h2v3h-2zM18 23h3v2h-3zM22 24h4v3h-4zM10 26h2v1h-2zM17 26h2v1h-2z"/>
+</svg>

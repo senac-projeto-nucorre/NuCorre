@@ -10,7 +10,7 @@
 return [
     'host' => 'localhost',
     'port' => '3306',
-    'database' => 'nome_do_banco',
+    'database' => 'nu_corre',
     'username' => 'root',
     'password' => '',
     'charset' => 'utf8mb4',
