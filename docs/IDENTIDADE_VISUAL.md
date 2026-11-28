@@ -19,27 +19,28 @@ A logo usa um estilo brush/graffiti: letras fortes, inclinadas para o lado, com 
 | Token | HEX | Aplicação |
 |---|---|---|
 | Primary | `#FCB401` | Amarelo Corre: cor de destaque, ícones, chamadas e botões principais |
-| Secondary | `#242424` | Cinza Grafite: fundos secundários, cards e elementos neutros |
-| Background | `#050505` | Preto Principal: fundo das páginas e identidade principal |
+| Secondary | `#242424` | Preto Pricipal: fundos secundários, cards e elementos neutros |
+| Background | `#050505` | Preto: fundo das páginas e identidade principal |
 | Text | `#FFFFFF` | Branco: textos e contraste sobre fundos escuros |
 | Primary dark | `#D99500` | Amarelo Escuro: hover, sombras e variações |
-| Success | `#2E7D32` | Feedback de sucesso (sugestão, confirmar no Figma) |
-| Error | `#D32F2F` | Feedback de erro (sugestão, confirmar no Figma) |
+| Success | `#2E7D32` | Feedback de sucesso |
+| Error | `#D32F2F` | Feedback de erro |
 
 **Combinação principal:** `#050505` + `#FCB401` + `#FFFFFF`
 
-O amarelo é a cor de energia da marca e o preto dá o aspecto urbano e esportivo.
+O amarelo é a cor de energia da marca e o preto dá o aspecto urbano e esportivo, e para alguns detalhes
+a cor branca para dar um destaque
 
 ## Tipografia
 
 **Logo:**
-Bangers (alternativa: Permanent Marker)
+Bangers Regular
 
 **Títulos:**
-Anton
+Anton Regular
 
 **Textos:**
-Montserrat
+Montserrat Regular
 
 **Botões/interface:**
 Montserrat Bold
@@ -49,14 +50,23 @@ Montserrat Bold
 | Elemento | Fonte | Estilo |
 |---|---|---|
 | Nome da marca | Bangers | Maiúsculo, grande e inclinado |
-| Títulos e chamadas | Anton | Maiúsculo, com espaçamento entre letras |
+| Títulos e chamadas | Anton | Maiúsculo, sem espaçamento entre letras |
 | Descrições e informações | Montserrat Regular | Texto normal |
 | Botões | Montserrat Bold | Maiúsculo |
 
+Logo - Bangers Regular
+H1 - 70px - Anton Reular
+H2 - 44px - Anton Regular
+H3 - 36px - Anton Regular
+p - 24px - Montserrat Regular
+p/botões - 18px - Montserrat Bold
+p/textos menores - 14px - Montserrat Regular
+ícones - Bold
+
 ### Exemplo de tom
 
-- **ENCONTRE SEU RITMO.** (ajustar)
-- **CONFIRA OS PRODUTOS →** (ajustar)
+- **ENCONTRE SEU RITMO.** 
+- **CONFIRA OS PRODUTOS →** 
 
 ## Componentes definidos no Figma
 
@@ -65,5 +75,5 @@ Montserrat Bold
 - [x] Botão secundário
 - [x] Input
 - [x] Card
-- [ ] Feedback de sucesso
-- [ ] Feedback de erro
+- [x] Feedback de sucesso
+- [x] Feedback de erro
