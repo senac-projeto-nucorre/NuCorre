@@ -45,7 +45,7 @@ preco decimal(10,2) not null,
 fk_cod_categoria int not null,
 fk_cod_marca int not null,
 fk_cod_usuario_cadastro int not null,        -- administrador que cadastrou (validado pela trigger abaixo)
-imagem_url varchar(255) null,                -- caminho/URL da foto exibida no catálogo e na tela de admin
+imagem_url varchar(255) null,                -- caminho da foto a partir da raiz do projeto (ex.: img/produtos/001.jpg); vazio = card sem imagem
 ativo boolean not null default true,
 data_cadastro datetime not null default current_timestamp,
 fk_cod_usuario_alteracao int null,           -- último administrador que editou (preenchido pela trigger)
@@ -89,6 +89,47 @@ constraint fk_historico_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete restrict,
 constraint fk_historico_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete restrict
+);
+
+-- ===================== VITRINE DA HOME =====================
+-- Seções de produtos da página inicial (index.php). Cada seção é uma grade de produtos (3 colunas) com botão "Comprar".
+-- Na home, mostrar só produtos ativos (join com produto e ativo = 1).
+create table secao_home (
+cod_secao int auto_increment primary key,
+titulo varchar(80) not null,                 -- nome da seção (uso interno / administração)
+ordem int not null unique,                   -- ordem de exibição na home (1, 2, 3...)
+ativo boolean not null default true,
+constraint ck_secao_home_ordem check (ordem > 0)
+);
+
+-- Produtos de cada seção: no máximo 6 (posição 1 a 6 = duas linhas de 3 colunas).
+create table secao_home_produto (
+fk_cod_secao int not null,
+fk_cod_produto int not null,
+posicao int not null,
+primary key (fk_cod_secao, fk_cod_produto),
+constraint uq_secao_home_posicao unique (fk_cod_secao, posicao),
+constraint ck_secao_home_posicao check (posicao between 1 and 6),
+constraint fk_secao_home_produto_secao foreign key (fk_cod_secao)
+references secao_home(cod_secao) on update cascade on delete cascade,
+constraint fk_secao_home_produto_produto foreign key (fk_cod_produto)
+references produto(cod_produto) on update cascade on delete cascade
+);
+
+-- Banners da home (os blocos cinza do layout). posicao = área da página:
+--   'principal' = faixa grande do topo | 'grade_2' e 'grade_3' = blocos depois da seção 1 | 'grade_4' = blocos depois da seção 2.
+-- imagem_url vazia = a home continua mostrando o bloco cinza de placeholder.
+create table banner (
+cod_banner int auto_increment primary key,
+posicao varchar(15) not null,
+ordem int not null default 1,                -- posição do bloco dentro da área (esquerda para a direita, de cima para baixo)
+titulo varchar(100) null,                    -- texto alternativo (alt) da imagem
+imagem_url varchar(255) null,                -- caminho a partir da raiz do projeto (ex.: img/banners/principal-1.jpg)
+link_url varchar(255) null,                  -- para onde o clique leva; vazio = banner sem link
+ativo boolean not null default true,
+constraint uq_banner_posicao_ordem unique (posicao, ordem),
+constraint ck_banner_posicao check (posicao in ('principal','grade_2','grade_3','grade_4')),
+constraint ck_banner_ordem check (ordem > 0)
 );
 
 -- ===================== FAVORITOS =====================
