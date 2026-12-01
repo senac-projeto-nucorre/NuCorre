@@ -14,9 +14,9 @@ Quarteto codástico
 
 | Nome | GitHub | Responsabilidade |
 |---|---|---|
-| Matheus Gomes Galvão | Gomes4534 | Tech Lead e Tech lead Design 
-| Gabriel Silva Santos | SANT0XX | Tech lead Back-end 
-| Vitor Silva Costa | VitorCosta2808 | Tech lead Front-end
+| Matheus Gomes Galvão | Gomes4534 | Project Management Lead e Design lead
+| Gabriel Silva Santos | SANT0XX | Back-end Lead
+| Vitor Silva Costa | VitorCosta2808 | Front-end Lead
 |---|---|---|
 |  Vitor  | Desenvolvimento: programação do sistema 
 |  Matheus  | Design: criação das interfaces e da identidade visual 
@@ -37,18 +37,23 @@ Quarteto codástico
 
 ## Funcionalidades iniciais
 
-- Cadastro e login de usuários
-- Catálogo de produtos organizado por categorias e marcas
-- Carrinho de compras
-- Favoritos
-- Controle de estoque e atualização de preços
-- Área administrativa para gerenciamento de produtos
+- Cadastro e login de usuários.
+- Catálogo de produtos organizado por categorias.
+- Carrinho de compras.
+- Favoritos.
+- Área administrativa para gerenciamento de usuários.
+
+## Funcionalidades a serem implementadas
+
+- Controle de estoque e atualização de preços.
+- Área administrativa para gerenciamento de produtos.
+- Versão mobile.
+- Sistema de troca de produtos.
 
 ## Entidades iniciais do banco
 
 1. Usuário
 2. Categoria
-3. Marca
 4. Produto
 5. Favorito
 6. Carrinho / Item do carrinho
@@ -57,7 +62,6 @@ Quarteto codástico
 
 ```text
 CATEGORIA (1) -------- (N) PRODUTO
-MARCA (1) ------------ (N) PRODUTO
 USUARIO (1) ---------- (N) FAVORITO (N) -------- (1) PRODUTO
 USUARIO (1) ---------- (N) CARRINHO_ITEM (N) --- (1) PRODUTO
 ```
