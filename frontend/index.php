@@ -8,9 +8,9 @@ $sections = nc_get_home_sections();
 
 $carouselSlides = [
     ['image' => 'assets/images/carrossel.svg', 'alt' => 'NuCorre — Vista o seu melhor. Corra mais longe.'],
-    ['image' => 'assets/images/08_carrosel_limites_1280x400.svg', 'alt' => 'NuCorre — Supere seus limites'],
-    ['image' => 'assets/images/09_carrossel_qualidade_1280x400.svg', 'alt' => 'NuCorre — Qualidade e conforto'],
-    ['image' => 'assets/images/10_carrossel_movimento_1280x400.svg', 'alt' => 'NuCorre — Performance em movimento'],
+    ['image' => 'assets/images/banner-compra 1.svg', 'alt' => 'NuCorre — Supere seus limites'],
+    ['image' => 'assets/images/banner-corrida 1.svg', 'alt' => 'NuCorre — Qualidade e conforto'],
+    ['image' => 'assets/images/banner-estilo 1.svg', 'alt' => 'NuCorre — Performance em movimento'],
 ];
 
 $pageTitle = 'NuCorre — Início';
