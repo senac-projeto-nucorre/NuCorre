@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../backend/services/cart_service.php';
 
 nc_ensure_session();
+nc_require_login();
 
 $feedback = null;
 $completed = false;
@@ -20,8 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
     } else {
         // Card numbers and CVV are never persisted
-        nc_clear_cart();
-        $completed = true;
+        $result = nc_place_order('cartao', $installments);
+        $completed = $result['ok'];
+        if (!$completed) $feedback = ['type'=>'error','text'=>$result['message']];
     }
 }
 
@@ -35,19 +37,19 @@ require __DIR__ . '/../components/head.php';
 require __DIR__ . '/../components/navbar.php';
 ?>
 
-<main class="flex-grow-1 py-4 py-md-5 px-3">
+<main class="flex-grow-1 nc-checkout-main px-3">
     <section class="nc-checkout-panel" aria-labelledby="card-finish-title">
         <?php if ($completed): ?>
             <div class="nc-light-box text-center">
                 <h1 id="card-finish-title" class="nc-heading h2 text-dark mb-3">Compra finalizada!</h1>
                 <p class="text-secondary small mb-4">
-                    Seu pedido foi registrado com sucesso. Você receberá as atualizações no e-mail informado.
+                    Pedido #<?= (int)$result['id'] ?> registrado. Pagamento demonstrativo, aguardando confirmação.
                 </p>
                 <a href="../index.php" class="btn btn-nc-gold w-100">Continuar comprando</a>
             </div>
         <?php else: ?>
             <h1 id="card-finish-title" class="h4 fw-bold text-white mb-4">
-                Preencha os dados do cartão:
+                Simulação: use apenas dados fictícios de cartão:
             </h1>
 
             <?php if ($feedback !== null): ?>
@@ -57,8 +59,9 @@ require __DIR__ . '/../components/navbar.php';
             <?php endif; ?>
 
             <form method="POST" action="finalizar_pagamento.php" novalidate autocomplete="off">
+            <?= nc_csrf_field() ?>
                 <div class="mb-3">
-                    <label for="numero_cartao" class="nc-label">Número do cartão:</label>
+                    <label for="numero_cartao" class="nc-label nc-text-orange">Número do cartão:</label>
                     <input type="text"
                            id="numero_cartao"
                            name="numero_cartao"
@@ -70,7 +73,7 @@ require __DIR__ . '/../components/navbar.php';
                 </div>
 
                 <div class="mb-3">
-                    <label for="nome_impresso" class="nc-label">Nome Impresso:</label>
+                    <label for="nome_impresso" class="nc-label nc-text-orange">Nome Impresso:</label>
                     <input type="text"
                            id="nome_impresso"
                            name="nome_impresso"
@@ -80,7 +83,7 @@ require __DIR__ . '/../components/navbar.php';
                 </div>
 
                 <div class="mb-3">
-                    <label for="validade" class="nc-label">MM/AA</label>
+                    <label for="validade" class="nc-label nc-text-orange">MM/AA</label>
                     <input type="text"
                            id="validade"
                            name="validade"
@@ -92,7 +95,7 @@ require __DIR__ . '/../components/navbar.php';
                 </div>
 
                 <div class="mb-3">
-                    <label for="cvv" class="nc-label">CVV</label>
+                    <label for="cvv" class="nc-label nc-text-orange">CVV</label>
                     <input type="password"
                            id="cvv"
                            name="cvv"
@@ -104,7 +107,7 @@ require __DIR__ . '/../components/navbar.php';
                 </div>
 
                 <div class="mb-4">
-                    <label for="parcelas" class="nc-label">Informe o número de vezes que você quer parcelar:</label>
+                    <label for="parcelas" class="nc-label nc-text-orange">Informe o número de vezes que você quer parcelar:</label>
                     <input type="number"
                            id="parcelas"
                            name="parcelas"

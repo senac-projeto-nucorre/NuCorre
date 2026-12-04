@@ -191,3 +191,11 @@ O **No Corre** busca proporcionar uma experiência de compra online mais simples
 Projeto desenvolvido como parte das atividades acadêmicas do curso de **Tecnologias em Sistemas para Internet**.
 
 **No Corre — Encontre seu ritmo.**
+
+## Integração local com XAMPP
+
+Consulte [docs/SETUP_XAMPP.md](docs/SETUP_XAMPP.md) para instalação, migração do banco original e roteiro de testes.
+
+## Atualização do front-end (04/12/2026)
+
+Esta versão incorpora o novo front-end ao back-end persistente. Se já instalou a integração anterior, mantenha seu banco `nu_corre` e apenas substitua os arquivos, preservando a configuração local. Veja [docs/SETUP_XAMPP.md](docs/SETUP_XAMPP.md).

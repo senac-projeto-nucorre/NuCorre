@@ -1,8 +1,8 @@
 -- NU Corre — loja virtual de roupas esportivas (MySQL 8.0.16+)
 -- DDL: criação do banco, tabelas, restrições e triggers das regras de negócio.
--- Atenção: o comando abaixo apaga o banco nu_corre se ele já existir (permite rodar o script de novo).
-drop database if exists nu_corre;
-create database nu_corre;
+-- Instalação nova apenas. Para banco existente, use a migration 002.
+-- Nao apaga banco existente. Use 002 se o banco ja existe.
+create database nu_corre CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 use nu_corre;
 
@@ -20,20 +20,20 @@ ativo boolean not null default true,
 data_cadastro datetime not null default current_timestamp,
 constraint ck_usuario_tipo check (tipo in ('cliente','funcionario','administrador')),
 constraint ck_usuario_email check (email like '%_@_%._%')
-);
+) ENGINE=InnoDB;
 
 -- ===================== CATÁLOGO =====================
 create table categoria (
 cod_categoria int auto_increment primary key,
 nome varchar(60) not null unique,
 descricao varchar(200) null
-);
+) ENGINE=InnoDB;
 
 create table marca (
 cod_marca int auto_increment primary key,
 nome varchar(60) not null unique,
 descricao varchar(200) null
-);
+) ENGINE=InnoDB;
 
 -- Produto = o "modelo" que aparece no catálogo. Tamanho, cor e estoque ficam em produto_variacao.
 -- Exclusão de produto = ativo = false (preserva pedidos antigos).
@@ -60,7 +60,7 @@ constraint fk_produto_usuario foreign key (fk_cod_usuario_cadastro)
 references usuario(cod_usuario) on update cascade on delete restrict,
 constraint fk_produto_usuario_alteracao foreign key (fk_cod_usuario_alteracao)
 references usuario(cod_usuario) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- Variação = combinação de produto + tamanho + cor; é aqui que o estoque é controlado.
 create table produto_variacao (
@@ -75,7 +75,7 @@ constraint ck_variacao_tamanho check (tamanho in ('PP','P','M','G','GG','XG','36
 constraint ck_variacao_estoque check (quantidade_estoque >= 0),
 constraint fk_variacao_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- Histórico das alterações de preço (preenchido automaticamente pela trigger trg_produto_historico_preco).
 create table historico_preco (
@@ -89,7 +89,7 @@ constraint fk_historico_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete restrict,
 constraint fk_historico_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- ===================== VITRINE DA HOME =====================
 -- Seções de produtos da página inicial (index.php). Cada seção é uma grade de produtos (3 colunas) com botão "Comprar".
@@ -100,7 +100,7 @@ titulo varchar(80) not null,                 -- nome da seção (uso interno / a
 ordem int not null unique,                   -- ordem de exibição na home (1, 2, 3...)
 ativo boolean not null default true,
 constraint ck_secao_home_ordem check (ordem > 0)
-);
+) ENGINE=InnoDB;
 
 -- Produtos de cada seção: no máximo 6 (posição 1 a 6 = duas linhas de 3 colunas).
 create table secao_home_produto (
@@ -114,7 +114,7 @@ constraint fk_secao_home_produto_secao foreign key (fk_cod_secao)
 references secao_home(cod_secao) on update cascade on delete cascade,
 constraint fk_secao_home_produto_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete cascade
-);
+) ENGINE=InnoDB;
 
 -- Banners da home (os blocos cinza do layout). posicao = área da página:
 --   'principal' = faixa grande do topo | 'grade_2' e 'grade_3' = blocos depois da seção 1 | 'grade_4' = blocos depois da seção 2.
@@ -130,7 +130,7 @@ ativo boolean not null default true,
 constraint uq_banner_posicao_ordem unique (posicao, ordem),
 constraint ck_banner_posicao check (posicao in ('principal','grade_2','grade_3','grade_4')),
 constraint ck_banner_ordem check (ordem > 0)
-);
+) ENGINE=InnoDB;
 
 -- ===================== FAVORITOS =====================
 create table favorito (
@@ -142,7 +142,7 @@ constraint fk_favorito_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete cascade,
 constraint fk_favorito_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete cascade
-);
+) ENGINE=InnoDB;
 
 -- ===================== CARRINHO =====================
 create table carrinho (
@@ -151,7 +151,7 @@ fk_cod_usuario int not null unique,          -- um carrinho por usuário
 data_criacao datetime not null default current_timestamp,
 constraint fk_carrinho_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete cascade
-);
+) ENGINE=InnoDB;
 
 create table item_carrinho (
 fk_cod_carrinho int not null,
@@ -164,7 +164,7 @@ constraint fk_item_carrinho_carrinho foreign key (fk_cod_carrinho)
 references carrinho(cod_carrinho) on update cascade on delete cascade,
 constraint fk_item_carrinho_variacao foreign key (fk_cod_variacao)
 references produto_variacao(cod_variacao) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- ===================== PEDIDOS =====================
 -- Substitui o controle manual de pedidos pelo WhatsApp. Entrega e transportadora estão fora do escopo.
@@ -179,7 +179,7 @@ constraint ck_pedido_status check (status in ('pendente','pago','em_separacao','
 constraint ck_pedido_valor check (valor_total >= 0),
 constraint fk_pedido_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 create table item_pedido (
 fk_cod_pedido int not null,
@@ -193,7 +193,7 @@ constraint fk_item_pedido_pedido foreign key (fk_cod_pedido)
 references pedido(cod_pedido) on update cascade on delete cascade,
 constraint fk_item_pedido_variacao foreign key (fk_cod_variacao)
 references produto_variacao(cod_variacao) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- ===================== TRIGGERS (regras de negócio) =====================
 delimiter $$

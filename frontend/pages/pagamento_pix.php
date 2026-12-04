@@ -2,11 +2,14 @@
 require_once __DIR__ . '/../../backend/services/cart_service.php';
 
 nc_ensure_session();
+nc_require_login();
 
 $confirmed = false;
+$error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'confirm_pix') {
-    nc_clear_cart();
-    $confirmed = true;
+    $result = nc_place_order('pix');
+    $confirmed = $result['ok'];
+    $error = $result['message'] ?? null;
 }
 
 $totals = nc_get_cart_totals();
@@ -22,17 +25,19 @@ require __DIR__ . '/../components/head.php';
 require __DIR__ . '/../components/navbar.php';
 ?>
 
-<main class="flex-grow-1 py-4 py-md-5 px-3">
+<main class="flex-grow-1 nc-checkout-main px-3">
     <section class="nc-checkout-panel" aria-labelledby="pix-title">
         <?php if ($confirmed): ?>
             <div class="nc-light-box text-center">
                 <h1 id="pix-title" class="nc-heading h2 text-dark mb-3">Pedido confirmado!</h1>
                 <p class="text-secondary small mb-4">
-                    Seu pagamento via Pix foi registrado. Obrigado por comprar na NuCorre!
+                    Pedido #<?= (int)$result['id'] ?> registrado. Pagamento demonstrativo, aguardando confirmação.
                 </p>
                 <a href="../index.php" class="btn btn-nc-gold w-100">Voltar à loja</a>
             </div>
         <?php else: ?>
+            <?php if ($error !== null): ?><div class="alert nc-alert-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
+            <p class="small text-light">Pix demonstrativo: não realize transferência real.</p>
             <div class="nc-light-box mb-4">
                 <h1 id="pix-title" class="nc-heading h3 text-dark mb-3">Escaneie o qr code</h1>
                 <div class="bg-white p-3 d-flex justify-content-center align-items-center mx-auto" style="max-width: 280px;">
@@ -63,8 +68,9 @@ require __DIR__ . '/../components/navbar.php';
                 </p>
 
                 <form method="POST" action="pagamento_pix.php" class="d-grid gap-2">
+            <?= nc_csrf_field() ?>
                     <button type="submit" name="action" value="confirm_pix" class="btn btn-nc-gold">
-                        Já realizei o pagamento
+                        Registrar pedido (simulação)
                     </button>
                     <a href="pagamento.php" class="btn btn-nc-dark text-decoration-none">
                         Alterar forma de pagamento

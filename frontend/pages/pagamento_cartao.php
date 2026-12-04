@@ -2,9 +2,10 @@
 require_once __DIR__ . '/../../backend/services/cart_service.php';
 
 nc_ensure_session();
+nc_require_login();
 $cartCount = nc_get_cart_count();
 
-$customer = $_SESSION['nc_checkout']['customer'] ?? [];
+$customer = nc_checkout_state()['customer'];
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,16 +19,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
 
     if (
-        $customer['cpf'] === '' ||
+        !preg_match('/^\d{11}$/D', preg_replace('/\D/', '', $customer['cpf'])) ||
         !filter_var($customer['email'], FILTER_VALIDATE_EMAIL) ||
-        $customer['telefone'] === '' ||
+        !preg_match('/^\d{10,11}$/D', preg_replace('/\D/', '', $customer['telefone'])) ||
         $customer['endereco'] === '' ||
-        $customer['complemento'] === '' ||
-        $customer['cidade'] === ''
+        $customer['cidade'] === '' || mb_strlen($customer['endereco']) > 255 || mb_strlen($customer['complemento']) > 255 || mb_strlen($customer['cidade']) > 100 || strlen($customer['email']) > 120
     ) {
         $error = 'Preencha todos os campos de contato e endereço com dados válidos para continuar.';
+    } elseif (!nc_get_cart_items() || nc_checkout_state()['payment_method'] !== 'cartao') {
+        $error = 'Selecione os produtos e a forma de pagamento antes de continuar.';
     } else {
-        $_SESSION['nc_checkout']['customer'] = $customer;
+        nc_save_checkout('customer', $customer);
         header('Location: finalizar_pagamento.php');
         exit;
     }
@@ -41,7 +43,7 @@ require __DIR__ . '/../components/head.php';
 require __DIR__ . '/../components/navbar.php';
 ?>
 
-<main class="flex-grow-1 py-4 py-md-5 px-3">
+<main class="flex-grow-1 nc-checkout-main px-3">
     <section class="nc-checkout-panel" aria-labelledby="card-customer-title">
         <h1 id="card-customer-title" class="h4 fw-bold nc-text-yellow mb-4">
             Para continuar com o pagamento informe seus dados:
@@ -54,6 +56,7 @@ require __DIR__ . '/../components/navbar.php';
         <?php endif; ?>
 
         <form method="POST" action="pagamento_cartao.php" novalidate>
+            <?= nc_csrf_field() ?>
             <div class="mb-3">
                 <label for="cpf" class="nc-label">Informe seu CPF:</label>
                 <input type="text"

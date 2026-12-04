@@ -3,9 +3,9 @@
 
 -- NU Corre — loja virtual de roupas esportivas (MySQL 8.0.16+)
 -- DDL: criação do banco, tabelas, restrições e triggers das regras de negócio.
--- Atenção: o comando abaixo apaga o banco nu_corre se ele já existir (permite rodar o script de novo).
-drop database if exists nu_corre;
-create database nu_corre;
+-- Instalação nova apenas. Para banco existente, use a migration 002.
+-- Nao apaga banco existente. Use 002 se o banco ja existe.
+create database nu_corre CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 use nu_corre;
 
@@ -23,20 +23,20 @@ ativo boolean not null default true,
 data_cadastro datetime not null default current_timestamp,
 constraint ck_usuario_tipo check (tipo in ('cliente','funcionario','administrador')),
 constraint ck_usuario_email check (email like '%_@_%._%')
-);
+) ENGINE=InnoDB;
 
 -- ===================== CATÁLOGO =====================
 create table categoria (
 cod_categoria int auto_increment primary key,
 nome varchar(60) not null unique,
 descricao varchar(200) null
-);
+) ENGINE=InnoDB;
 
 create table marca (
 cod_marca int auto_increment primary key,
 nome varchar(60) not null unique,
 descricao varchar(200) null
-);
+) ENGINE=InnoDB;
 
 -- Produto = o "modelo" que aparece no catálogo. Tamanho, cor e estoque ficam em produto_variacao.
 -- Exclusão de produto = ativo = false (preserva pedidos antigos).
@@ -63,7 +63,7 @@ constraint fk_produto_usuario foreign key (fk_cod_usuario_cadastro)
 references usuario(cod_usuario) on update cascade on delete restrict,
 constraint fk_produto_usuario_alteracao foreign key (fk_cod_usuario_alteracao)
 references usuario(cod_usuario) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- Variação = combinação de produto + tamanho + cor; é aqui que o estoque é controlado.
 create table produto_variacao (
@@ -78,7 +78,7 @@ constraint ck_variacao_tamanho check (tamanho in ('PP','P','M','G','GG','XG','36
 constraint ck_variacao_estoque check (quantidade_estoque >= 0),
 constraint fk_variacao_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- Histórico das alterações de preço (preenchido automaticamente pela trigger trg_produto_historico_preco).
 create table historico_preco (
@@ -92,7 +92,7 @@ constraint fk_historico_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete restrict,
 constraint fk_historico_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- ===================== VITRINE DA HOME =====================
 -- Seções de produtos da página inicial (index.php). Cada seção é uma grade de produtos (3 colunas) com botão "Comprar".
@@ -103,7 +103,7 @@ titulo varchar(80) not null,                 -- nome da seção (uso interno / a
 ordem int not null unique,                   -- ordem de exibição na home (1, 2, 3...)
 ativo boolean not null default true,
 constraint ck_secao_home_ordem check (ordem > 0)
-);
+) ENGINE=InnoDB;
 
 -- Produtos de cada seção: no máximo 6 (posição 1 a 6 = duas linhas de 3 colunas).
 create table secao_home_produto (
@@ -117,7 +117,7 @@ constraint fk_secao_home_produto_secao foreign key (fk_cod_secao)
 references secao_home(cod_secao) on update cascade on delete cascade,
 constraint fk_secao_home_produto_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete cascade
-);
+) ENGINE=InnoDB;
 
 -- Banners da home (os blocos cinza do layout). posicao = área da página:
 --   'principal' = faixa grande do topo | 'grade_2' e 'grade_3' = blocos depois da seção 1 | 'grade_4' = blocos depois da seção 2.
@@ -133,7 +133,7 @@ ativo boolean not null default true,
 constraint uq_banner_posicao_ordem unique (posicao, ordem),
 constraint ck_banner_posicao check (posicao in ('principal','grade_2','grade_3','grade_4')),
 constraint ck_banner_ordem check (ordem > 0)
-);
+) ENGINE=InnoDB;
 
 -- ===================== FAVORITOS =====================
 create table favorito (
@@ -145,7 +145,7 @@ constraint fk_favorito_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete cascade,
 constraint fk_favorito_produto foreign key (fk_cod_produto)
 references produto(cod_produto) on update cascade on delete cascade
-);
+) ENGINE=InnoDB;
 
 -- ===================== CARRINHO =====================
 create table carrinho (
@@ -154,7 +154,7 @@ fk_cod_usuario int not null unique,          -- um carrinho por usuário
 data_criacao datetime not null default current_timestamp,
 constraint fk_carrinho_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete cascade
-);
+) ENGINE=InnoDB;
 
 create table item_carrinho (
 fk_cod_carrinho int not null,
@@ -167,7 +167,7 @@ constraint fk_item_carrinho_carrinho foreign key (fk_cod_carrinho)
 references carrinho(cod_carrinho) on update cascade on delete cascade,
 constraint fk_item_carrinho_variacao foreign key (fk_cod_variacao)
 references produto_variacao(cod_variacao) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- ===================== PEDIDOS =====================
 -- Substitui o controle manual de pedidos pelo WhatsApp. Entrega e transportadora estão fora do escopo.
@@ -182,7 +182,7 @@ constraint ck_pedido_status check (status in ('pendente','pago','em_separacao','
 constraint ck_pedido_valor check (valor_total >= 0),
 constraint fk_pedido_usuario foreign key (fk_cod_usuario)
 references usuario(cod_usuario) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 create table item_pedido (
 fk_cod_pedido int not null,
@@ -196,7 +196,7 @@ constraint fk_item_pedido_pedido foreign key (fk_cod_pedido)
 references pedido(cod_pedido) on update cascade on delete cascade,
 constraint fk_item_pedido_variacao foreign key (fk_cod_variacao)
 references produto_variacao(cod_variacao) on update cascade on delete restrict
-);
+) ENGINE=InnoDB;
 
 -- ===================== TRIGGERS (regras de negócio) =====================
 delimiter $$
@@ -578,3 +578,47 @@ insert into item_carrinho (fk_cod_carrinho, fk_cod_variacao, quantidade, data_ad
 (5, 63, 2, '2026-10-18 18:00:00'),
 (5, 56, 1, '2026-10-18 18:00:00'),
 (6, 3, 1, '2026-10-12 18:00:00');
+
+
+-- Executar uma vez sobre o banco original, sem apagar dados existentes.
+USE nu_corre;
+CREATE TABLE IF NOT EXISTS checkout_carrinho (
+    fk_cod_carrinho INT PRIMARY KEY,
+    cep VARCHAR(9) NOT NULL DEFAULT '',
+    metodo VARCHAR(10) NOT NULL DEFAULT 'pix',
+    cliente_json LONGTEXT NULL,
+    CONSTRAINT ck_checkout_metodo CHECK (metodo IN ('pix','cartao')),
+    CONSTRAINT fk_checkout_carrinho FOREIGN KEY (fk_cod_carrinho) REFERENCES carrinho(cod_carrinho) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS pedido_checkout (
+    fk_cod_pedido INT PRIMARY KEY,
+    metodo VARCHAR(10) NOT NULL,
+    parcelas INT NOT NULL DEFAULT 1,
+    cep VARCHAR(9) NOT NULL DEFAULT '',
+    frete DECIMAL(10,2) NOT NULL DEFAULT 0,
+    cliente_json LONGTEXT NULL,
+    CONSTRAINT ck_pedido_checkout_metodo CHECK (metodo IN ('pix','cartao')),
+    CONSTRAINT ck_pedido_checkout_parcelas CHECK (parcelas BETWEEN 1 AND 12),
+    CONSTRAINT ck_pedido_checkout_frete CHECK (frete >= 0),
+    CONSTRAINT fk_pedido_checkout FOREIGN KEY (fk_cod_pedido) REFERENCES pedido(cod_pedido) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+-- Associar as imagens do front aos IDs reais do SQL original.
+-- A trigger existente exige um administrador. Nao altera imagens personalizadas.
+SET @usuario_logado = (SELECT MIN(cod_usuario) FROM usuario WHERE tipo='administrador' AND ativo=1);
+UPDATE produto SET imagem_url = 'assets/images/07_bermuda_preta_330x212.svg' WHERE cod_produto = 1 AND nome = 'Short Corrida Preto' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/001.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/tenis_preto.svg' WHERE cod_produto = 2 AND nome = 'Tênis de Corrida Impulso' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/002.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/12_camiseta_vinho_330x212.svg' WHERE cod_produto = 3 AND nome = 'Camiseta Corrida Vinho' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/003.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/11_camiseta_preta_330x212.svg' WHERE cod_produto = 4 AND nome = 'Camiseta Treino Listras' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/004.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/08_bermuda_azul_330x212.svg' WHERE cod_produto = 5 AND nome = 'Bermuda Azul Marinho' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/005.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/tenis_branco.svg' WHERE cod_produto = 6 AND nome = 'Tênis Casual Branco' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/006.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/01_roupa_esportiva_preta_410x414.svg' WHERE cod_produto = 7 AND nome = 'Camiseta Dry Fit Preta' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/007.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/02_roupa_esportiva_azul_410x414.svg' WHERE cod_produto = 8 AND nome = 'Camiseta Compressão Azul' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/008.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/bermuda_adidas_936x600.svg' WHERE cod_produto = 9 AND nome = 'Bermuda Adidas Listras' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/009.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/05_jaqueta_cinza_410x250.svg' WHERE cod_produto = 10 AND nome = 'Jaqueta Esportiva Cinza' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/010.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/06_jaqueta_verde_410x250.svg' WHERE cod_produto = 11 AND nome = 'Jaqueta Corta-Vento Verde' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/011.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/05_jaqueta_preta_410x250.svg' WHERE cod_produto = 12 AND nome = 'Jaqueta Térmica Preta' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/012.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/luva_treino.svg' WHERE cod_produto = 13 AND nome = 'Luva de Treino Pro' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/013.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/regata_preta.svg' WHERE cod_produto = 14 AND nome = 'Regata Treino Preta' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/014.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/tenis_puma.svg' WHERE cod_produto = 15 AND nome = 'Tênis Puma Velocity' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/015.jpg') AND @usuario_logado IS NOT NULL;
+UPDATE produto SET imagem_url = 'assets/images/06_camisa_esportiva_640x300.svg' WHERE cod_produto = 16 AND nome = 'Calça Jogger Treino' AND (imagem_url IS NULL OR imagem_url = 'img/produtos/016.jpg') AND @usuario_logado IS NOT NULL;
+SET @usuario_logado = NULL;

@@ -14,7 +14,7 @@ $cartCount = $cartCount ?? 0;
                 NUCORRE
             </a>
 
-            <div class="d-flex align-items-center gap-3 order-md-3">
+            <div class="d-flex align-items-center gap-3 order-md-3 ms-auto">
                 <a href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/login.php"
                    class="nc-icon-btn"
                    aria-label="Minha conta"
@@ -64,7 +64,7 @@ $cartCount = $cartCount ?? 0;
                     </li>
                     <li class="nav-item">
                         <a class="nc-nav-link <?= $activeNav === 'produtos' ? 'active' : '' ?>"
-                           href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/produto.php?id=7">
+                           href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/produto.php?id=9">
                             Produtos
                         </a>
                     </li>

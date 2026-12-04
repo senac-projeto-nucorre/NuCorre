@@ -2,27 +2,30 @@
 require_once __DIR__ . '/../../backend/services/cart_service.php';
 
 nc_ensure_session();
+nc_require_login();
 
 $items = nc_get_cart_items();
 $totals = nc_get_cart_totals();
 $cartCount = nc_get_cart_count();
 
 $error = null;
-$selectedMethod = $_SESSION['nc_checkout']['payment_method'] ?? 'pix';
+$selectedMethod = nc_checkout_state()['payment_method'];
 $cep = $totals['cep'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $selectedMethod = (string)($_POST['payment_method'] ?? '');
     $cep = trim((string)($_POST['cep'] ?? ''));
 
-    if ($cep !== '') {
-        nc_set_cep($cep);
-    }
+    nc_set_cep($cep);
 
-    if (!in_array($selectedMethod, ['cartao', 'pix'], true)) {
+    if (!$items) {
+        $error = 'Seu carrinho está vazio.';
+    } elseif ($cep !== '' && !preg_match('/^\d{5}-?\d{3}$/D', $cep)) {
+        $error = 'Informe um CEP válido.';
+    } elseif (!in_array($selectedMethod, ['cartao', 'pix'], true)) {
         $error = 'Escolha uma forma de pagamento para continuar.';
     } else {
-        $_SESSION['nc_checkout']['payment_method'] = $selectedMethod;
+        nc_save_checkout('payment_method', $selectedMethod);
         if ($selectedMethod === 'pix') {
             header('Location: pagamento_pix.php');
         } else {
@@ -40,7 +43,7 @@ require __DIR__ . '/../components/head.php';
 require __DIR__ . '/../components/navbar.php';
 ?>
 
-<main class="flex-grow-1 py-4 py-md-5 px-3">
+<main class="flex-grow-1 nc-checkout-main px-3">
     <section class="nc-checkout-panel" aria-labelledby="pay-title">
         <div class="nc-light-box mb-4">
             <h1 id="pay-title" class="nc-heading h2 text-dark mb-3">Pagamento</h1>
@@ -53,6 +56,7 @@ require __DIR__ . '/../components/navbar.php';
             <?php endif; ?>
 
             <form method="POST" action="pagamento.php" id="ncPaymentForm">
+            <?= nc_csrf_field() ?>
                 <label class="nc-pay-option">
                     <span>&middot; CARTÃO (CRÉDITO/DÉBITO)</span>
                     <input type="radio" name="payment_method" value="cartao" <?= $selectedMethod === 'cartao' ? 'checked' : '' ?>>

@@ -13,51 +13,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim((string)($_POST['email'] ?? ''));
     $password = (string)($_POST['senha'] ?? '');
 
-    if ($username === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 6) {
+    if ($username === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 6 || strlen($password) > 72 || str_contains($password, chr(0)) || mb_strlen($username) > 100 || strlen($email) > 120) {
         $feedback = [
             'type' => 'error',
             'text' => 'Informe um nome de usuário, um e-mail válido e senha com ao menos 6 caracteres.',
         ];
     } else {
-        $pdo = nc_get_pdo();
-        if ($pdo === null) {
-            $feedback = [
-                'type' => 'success',
-                'text' => 'Dados validados! Configure backend/config/database.php para gravar novos cadastros no MySQL.',
-            ];
-        } else {
-            try {
-                $check = $pdo->prepare('SELECT cod_usuario FROM usuario WHERE email = :email LIMIT 1');
-                $check->execute([':email' => $email]);
-                if ($check->fetch()) {
-                    $feedback = [
-                        'type' => 'error',
-                        'text' => 'Este e-mail já está cadastrado.',
-                    ];
-                } else {
-                    $stmt = $pdo->prepare(
-                        'INSERT INTO usuario (nome, email, senha_hash, tipo) VALUES (:nome, :email, :hash, :tipo)'
-                    );
-                    $stmt->execute([
-                        ':nome' => $username,
-                        ':email' => $email,
-                        ':hash' => password_hash($password, PASSWORD_DEFAULT),
-                        ':tipo' => 'cliente',
-                    ]);
-                    $feedback = [
-                        'type' => 'success',
-                        'text' => 'Conta criada com sucesso! Você já pode entrar.',
-                    ];
-                    $username = '';
-                    $email = '';
-                }
-            } catch (PDOException $e) {
-                $feedback = [
-                    'type' => 'error',
-                    'text' => 'Erro ao cadastrar usuário. Tente novamente.',
-                ];
-            }
+        try {
+            $pdo = nc_get_pdo();
+            $stmt = $pdo->prepare("INSERT INTO usuario (nome,email,senha_hash,tipo) VALUES (?,?,?,'cliente')");
+            $stmt->execute([$username,$email,password_hash($password,PASSWORD_DEFAULT)]);
+            $feedback = ['type'=>'success','text'=>'Conta criada com sucesso! Você já pode entrar.'];
+            $username = ''; $email = '';
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $feedback = ['type'=>'error','text'=>($e->errorInfo[1] ?? 0) == 1062 ? 'Este e-mail já está cadastrado.' : 'Erro ao cadastrar usuário. Tente novamente.'];
         }
+
     }
 }
 
@@ -80,6 +52,7 @@ require __DIR__ . '/../components/navbar.php';
         <?php endif; ?>
 
         <form method="POST" action="cadastro.php" novalidate>
+            <?= nc_csrf_field() ?>
             <div class="mb-3">
                 <label for="nome" class="nc-label">Nome de usuário</label>
                 <input type="text"
@@ -114,14 +87,14 @@ require __DIR__ . '/../components/navbar.php';
             </div>
 
             <div class="d-grid mb-3">
-                <button type="submit" class="btn btn-nc-gold">Criar conta</button>
+                <button type="submit" class="btn btn-nc-primary">Criar conta</button>
             </div>
 
-            <div class="text-center small nc-text-muted my-3">Ou logar com:</div>
+            <div class="text-center small nc-text-orange my-3">Ou logar com:</div>
 
             <div class="d-grid gap-2">
-                <button type="button" class="btn btn-nc-gold" data-nc-social="Google">Entrar com Google</button>
-                <button type="button" class="btn btn-nc-gold" data-nc-social="Apple">Entrar com Apple</button>
+                <button type="button" class="btn btn-nc-primary" data-nc-social="Google">Entrar com Google</button>
+                <button type="button" class="btn btn-nc-primary" data-nc-social="Apple">Entrar com Apple</button>
             </div>
 
             <div class="text-center mt-3">
