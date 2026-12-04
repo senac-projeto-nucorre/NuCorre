@@ -1,4 +1,3 @@
-
 <?php
 $basePath = $basePath ?? '';
 $activeNav = $activeNav ?? '';

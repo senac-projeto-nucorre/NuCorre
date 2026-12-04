@@ -1,8 +1,8 @@
-
 <?php
 require_once __DIR__ . '/../../backend/services/cart_service.php';
 
 nc_ensure_session();
+header('Cache-Control: no-store');
 $cartCount = nc_get_cart_count();
 
 $feedback = null;
