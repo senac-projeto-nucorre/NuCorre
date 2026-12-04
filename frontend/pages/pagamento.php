@@ -40,7 +40,7 @@ require __DIR__ . '/../components/head.php';
 require __DIR__ . '/../components/navbar.php';
 ?>
 
-<main class="flex-grow-1 py-4 py-md-5 px-3">
+<main class="flex-grow-1 nc-checkout-main px-3">
     <section class="nc-checkout-panel" aria-labelledby="pay-title">
         <div class="nc-light-box mb-4">
             <h1 id="pay-title" class="nc-heading h2 text-dark mb-3">Pagamento</h1>

@@ -114,14 +114,14 @@ require __DIR__ . '/../components/navbar.php';
             </div>
 
             <div class="d-grid mb-3">
-                <button type="submit" class="btn btn-nc-gold">Criar conta</button>
+                <button type="submit" class="btn btn-nc-primary">Criar conta</button>
             </div>
 
-            <div class="text-center small nc-text-muted my-3">Ou logar com:</div>
+            <div class="text-center small nc-text-orange my-3">Ou logar com:</div>
 
             <div class="d-grid gap-2">
-                <button type="button" class="btn btn-nc-gold" data-nc-social="Google">Entrar com Google</button>
-                <button type="button" class="btn btn-nc-gold" data-nc-social="Apple">Entrar com Apple</button>
+                <button type="button" class="btn btn-nc-primary" data-nc-social="Google">Entrar com Google</button>
+                <button type="button" class="btn btn-nc-primary" data-nc-social="Apple">Entrar com Apple</button>
             </div>
 
             <div class="text-center mt-3">

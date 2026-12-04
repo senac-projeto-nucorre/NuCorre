@@ -100,8 +100,8 @@ require __DIR__ . '/../components/navbar.php';
             </div>
 
             <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-nc-gold">Entrar</button>
-                <a href="cadastro.php" class="btn btn-nc-gold text-decoration-none">Ainda não tenho conta</a>
+                <button type="submit" class="btn btn-nc-primary">Entrar</button>
+                <a href="cadastro.php" class="btn btn-nc-primary text-decoration-none">Ainda não tenho conta</a>
             </div>
         </form>
     </section>

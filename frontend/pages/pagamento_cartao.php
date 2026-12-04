@@ -41,7 +41,7 @@ require __DIR__ . '/../components/head.php';
 require __DIR__ . '/../components/navbar.php';
 ?>
 
-<main class="flex-grow-1 py-4 py-md-5 px-3">
+<main class="flex-grow-1 nc-checkout-main px-3">
     <section class="nc-checkout-panel" aria-labelledby="card-customer-title">
         <h1 id="card-customer-title" class="h4 fw-bold nc-text-yellow mb-4">
             Para continuar com o pagamento informe seus dados:

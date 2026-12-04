@@ -14,7 +14,7 @@ $cartCount = $cartCount ?? 0;
                 NUCORRE
             </a>
 
-            <div class="d-flex align-items-center gap-3 order-md-3">
+            <div class="d-flex align-items-center gap-3 order-md-3 ms-auto">
                 <a href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/login.php"
                    class="nc-icon-btn"
                    aria-label="Minha conta"
