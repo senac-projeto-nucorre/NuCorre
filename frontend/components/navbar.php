@@ -1,12 +1,10 @@
+
 <?php
-/**
- * Shared top navigation bar matching the NuCorre prototype screens.
- * Expects $basePath ('' or '../'), $activeNav ('inicio'|'produtos'|'buscar'|''), $cartCount (int).
- */
 $basePath = $basePath ?? '';
 $activeNav = $activeNav ?? '';
 $cartCount = $cartCount ?? 0;
 ?>
+
 <header class="nc-navbar sticky-top">
     <nav class="navbar navbar-expand-md py-2" aria-label="Navegação principal">
         <div class="container">
@@ -34,6 +32,7 @@ $cartCount = $cartCount ?? 0;
                         <circle cx="17" cy="20" r="1.5"></circle>
                         <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 .97-.76L21 8H7"></path>
                     </svg>
+
                     <?php if ($cartCount > 0): ?>
                         <span class="nc-cart-badge"><?= (int)$cartCount ?></span>
                     <?php endif; ?>
@@ -56,24 +55,46 @@ $cartCount = $cartCount ?? 0;
 
             <div class="collapse navbar-collapse order-md-2 mt-2 mt-md-0" id="ncNavbarMenu">
                 <ul class="navbar-nav gap-md-4">
+
                     <li class="nav-item">
                         <a class="nc-nav-link <?= $activeNav === 'inicio' ? 'active' : '' ?>"
                            href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>index.php">
                             Início
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nc-nav-link <?= $activeNav === 'produtos' ? 'active' : '' ?>"
                            href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/produto.php?id=9">
                             Produtos
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nc-nav-link <?= $activeNav === 'buscar' ? 'active' : '' ?>"
                            href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/buscar.php">
                             Buscar
                         </a>
                     </li>
+
+                    <?php if (($_SESSION['nc_user']['role'] ?? '') === 'administrador'): ?>
+
+                        <li class="nav-item">
+                            <a class="nc-nav-link"
+                               href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/admin/controle_clientes.php">
+                                Controle de clientes
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nc-nav-link"
+                               href="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>pages/admin/cadastro_produtos.php">
+                                Cadastro de produtos
+                            </a>
+                        </li>
+
+                    <?php endif; ?>
+
                 </ul>
             </div>
         </div>
