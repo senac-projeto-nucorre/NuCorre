@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="1058" viewBox="0 0 1510 1058" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#FCB401"/></marker></defs>
+<rect width="1510" height="1058" fill="#0b0b0b"/>
+<text x="40" y="42" fill="#FCB401" font-size="24" font-weight="700">Nu Corre — Diagrama Entidade-Relacionamento (DER)</text>
+<text x="40" y="64" fill="#9a9a9a" font-size="13">Banco nu_corre — 18 tabelas, MySQL/MariaDB, InnoDB, utf8mb4</text>
+<path d="M 930.0 128.0 C 560.0 128.0, 560.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 930.0 423.0 C 930.0 423.0, 930.0 128.0, 930.0 128.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1300.0 656.0 C 745.0 656.0, 745.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1300.0 808.0 C 745.0 808.0, 745.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1300.0 808.0 C 745.0 808.0, 745.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 800.0 C 560.0 800.0, 560.0 209.0, 560.0 209.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 800.0 C 375.0 800.0, 375.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 639.0 C 375.0 639.0, 375.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 639.0 C 560.0 639.0, 560.0 209.0, 560.0 209.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 930.0 271.0 C 745.0 271.0, 745.0 451.0, 560.0 451.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 930.0 271.0 C 930.0 271.0, 930.0 128.0, 930.0 128.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1300.0 325.0 C 930.0 325.0, 930.0 451.0, 560.0 451.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1300.0 325.0 C 1300.0 325.0, 1300.0 155.0, 1300.0 155.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1300.0 155.0 C 745.0 155.0, 745.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1300.0 495.0 C 1300.0 495.0, 1300.0 155.0, 1300.0 155.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 209.0 C 375.0 209.0, 375.0 486.0, 190.0 486.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 209.0 C 375.0 209.0, 375.0 352.0, 190.0 352.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 209.0 C 375.0 209.0, 375.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 209.0 C 375.0 209.0, 375.0 173.0, 190.0 173.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 451.0 C 560.0 451.0, 560.0 209.0, 560.0 209.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 934.0 C 375.0 934.0, 375.0 835.0, 190.0 835.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560.0 934.0 C 560.0 934.0, 560.0 209.0, 560.0 209.0" fill="none" stroke="#FCB401" stroke-opacity="0.35" stroke-width="1.4" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="78" width="300" height="190" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="40" y="78" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="40" y="102" width="300" height="12" fill="#FCB401"/>
+<text x="52" y="102" fill="#0b0b0b" font-size="15" font-weight="700">usuario</text>
+<text x="52" y="128" fill="#FCB401" font-size="12" font-weight="700">cod_usuario</text>
+<text x="328" y="128" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="52" y="146" fill="#d6d6d6" font-size="12" font-weight="400">nome</text>
+<text x="328" y="146" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="164" fill="#d6d6d6" font-size="12" font-weight="400">email</text>
+<text x="328" y="164" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="182" fill="#d6d6d6" font-size="12" font-weight="400">senha_hash</text>
+<text x="328" y="182" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="200" fill="#d6d6d6" font-size="12" font-weight="400">telefone</text>
+<text x="328" y="200" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="218" fill="#d6d6d6" font-size="12" font-weight="400">tipo</text>
+<text x="328" y="218" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="236" fill="#d6d6d6" font-size="12" font-weight="400">ativo</text>
+<text x="328" y="236" fill="#8f8f8f" font-size="11" text-anchor="end">tinyint</text>
+<text x="52" y="254" fill="#d6d6d6" font-size="12" font-weight="400">data_cadastro</text>
+<text x="328" y="254" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+</g>
+<g>
+<rect x="40" y="302" width="300" height="100" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="40" y="302" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="40" y="326" width="300" height="12" fill="#FCB401"/>
+<text x="52" y="326" fill="#0b0b0b" font-size="15" font-weight="700">categoria</text>
+<text x="52" y="352" fill="#FCB401" font-size="12" font-weight="700">cod_categoria</text>
+<text x="328" y="352" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="52" y="370" fill="#d6d6d6" font-size="12" font-weight="400">nome</text>
+<text x="328" y="370" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="388" fill="#d6d6d6" font-size="12" font-weight="400">descricao</text>
+<text x="328" y="388" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+</g>
+<g>
+<rect x="40" y="436" width="300" height="100" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="40" y="436" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="40" y="460" width="300" height="12" fill="#FCB401"/>
+<text x="52" y="460" fill="#0b0b0b" font-size="15" font-weight="700">marca</text>
+<text x="52" y="486" fill="#FCB401" font-size="12" font-weight="700">cod_marca</text>
+<text x="328" y="486" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="52" y="504" fill="#d6d6d6" font-size="12" font-weight="400">nome</text>
+<text x="328" y="504" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="522" fill="#d6d6d6" font-size="12" font-weight="400">descricao</text>
+<text x="328" y="522" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+</g>
+<g>
+<rect x="40" y="570" width="300" height="172" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="40" y="570" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="40" y="594" width="300" height="12" fill="#FCB401"/>
+<text x="52" y="594" fill="#0b0b0b" font-size="15" font-weight="700">banner</text>
+<text x="52" y="620" fill="#FCB401" font-size="12" font-weight="700">cod_banner</text>
+<text x="328" y="620" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="52" y="638" fill="#ffd166" font-size="12" font-weight="400">posicao</text>
+<text x="328" y="638" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="656" fill="#d6d6d6" font-size="12" font-weight="400">ordem</text>
+<text x="328" y="656" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="52" y="674" fill="#d6d6d6" font-size="12" font-weight="400">titulo</text>
+<text x="328" y="674" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="692" fill="#d6d6d6" font-size="12" font-weight="400">imagem_url</text>
+<text x="328" y="692" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="710" fill="#d6d6d6" font-size="12" font-weight="400">link_url</text>
+<text x="328" y="710" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="728" fill="#d6d6d6" font-size="12" font-weight="400">ativo</text>
+<text x="328" y="728" fill="#8f8f8f" font-size="11" text-anchor="end">tinyint</text>
+</g>
+<g>
+<rect x="40" y="776" width="300" height="118" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="40" y="776" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="40" y="800" width="300" height="12" fill="#FCB401"/>
+<text x="52" y="800" fill="#0b0b0b" font-size="15" font-weight="700">secao_home</text>
+<text x="52" y="826" fill="#FCB401" font-size="12" font-weight="700">cod_secao</text>
+<text x="328" y="826" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="52" y="844" fill="#d6d6d6" font-size="12" font-weight="400">titulo</text>
+<text x="328" y="844" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="52" y="862" fill="#d6d6d6" font-size="12" font-weight="400">ordem</text>
+<text x="328" y="862" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="52" y="880" fill="#d6d6d6" font-size="12" font-weight="400">ativo</text>
+<text x="328" y="880" fill="#8f8f8f" font-size="11" text-anchor="end">tinyint</text>
+</g>
+<g>
+<rect x="410" y="78" width="300" height="262" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="410" y="78" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="410" y="102" width="300" height="12" fill="#FCB401"/>
+<text x="422" y="102" fill="#0b0b0b" font-size="15" font-weight="700">produto</text>
+<text x="422" y="128" fill="#FCB401" font-size="12" font-weight="700">cod_produto</text>
+<text x="698" y="128" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="146" fill="#ffd166" font-size="12" font-weight="400">nome</text>
+<text x="698" y="146" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="422" y="164" fill="#d6d6d6" font-size="12" font-weight="400">descricao</text>
+<text x="698" y="164" fill="#8f8f8f" font-size="11" text-anchor="end">text</text>
+<text x="422" y="182" fill="#d6d6d6" font-size="12" font-weight="400">preco</text>
+<text x="698" y="182" fill="#8f8f8f" font-size="11" text-anchor="end">decimal</text>
+<text x="422" y="200" fill="#ffd166" font-size="12" font-weight="400">fk_cod_categoria</text>
+<text x="698" y="200" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="218" fill="#ffd166" font-size="12" font-weight="400">fk_cod_marca</text>
+<text x="698" y="218" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="236" fill="#ffd166" font-size="12" font-weight="400">fk_cod_usuario_cadastro</text>
+<text x="698" y="236" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="254" fill="#d6d6d6" font-size="12" font-weight="400">imagem_url</text>
+<text x="698" y="254" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="422" y="272" fill="#d6d6d6" font-size="12" font-weight="400">ativo</text>
+<text x="698" y="272" fill="#8f8f8f" font-size="11" text-anchor="end">tinyint</text>
+<text x="422" y="290" fill="#d6d6d6" font-size="12" font-weight="400">data_cadastro</text>
+<text x="698" y="290" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+<text x="422" y="308" fill="#ffd166" font-size="12" font-weight="400">fk_cod_usuario_alteracao</text>
+<text x="698" y="308" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="326" fill="#d6d6d6" font-size="12" font-weight="400">data_alteracao</text>
+<text x="698" y="326" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+</g>
+<g>
+<rect x="410" y="374" width="300" height="154" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="410" y="374" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="410" y="398" width="300" height="12" fill="#FCB401"/>
+<text x="422" y="398" fill="#0b0b0b" font-size="15" font-weight="700">produto_variacao</text>
+<text x="422" y="424" fill="#FCB401" font-size="12" font-weight="700">cod_variacao</text>
+<text x="698" y="424" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="442" fill="#ffd166" font-size="12" font-weight="400">fk_cod_produto</text>
+<text x="698" y="442" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="460" fill="#d6d6d6" font-size="12" font-weight="400">sku</text>
+<text x="698" y="460" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="422" y="478" fill="#d6d6d6" font-size="12" font-weight="400">tamanho</text>
+<text x="698" y="478" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="422" y="496" fill="#d6d6d6" font-size="12" font-weight="400">cor</text>
+<text x="698" y="496" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="422" y="514" fill="#d6d6d6" font-size="12" font-weight="400">quantidade_estoque</text>
+<text x="698" y="514" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+</g>
+<g>
+<rect x="410" y="562" width="300" height="154" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="410" y="562" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="410" y="586" width="300" height="12" fill="#FCB401"/>
+<text x="422" y="586" fill="#0b0b0b" font-size="15" font-weight="700">historico_preco</text>
+<text x="422" y="612" fill="#FCB401" font-size="12" font-weight="700">cod_historico</text>
+<text x="698" y="612" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="630" fill="#ffd166" font-size="12" font-weight="400">fk_cod_produto</text>
+<text x="698" y="630" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="648" fill="#d6d6d6" font-size="12" font-weight="400">preco_anterior</text>
+<text x="698" y="648" fill="#8f8f8f" font-size="11" text-anchor="end">decimal</text>
+<text x="422" y="666" fill="#d6d6d6" font-size="12" font-weight="400">preco_novo</text>
+<text x="698" y="666" fill="#8f8f8f" font-size="11" text-anchor="end">decimal</text>
+<text x="422" y="684" fill="#d6d6d6" font-size="12" font-weight="400">data_alteracao</text>
+<text x="698" y="684" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+<text x="422" y="702" fill="#ffd166" font-size="12" font-weight="400">fk_cod_usuario</text>
+<text x="698" y="702" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+</g>
+<g>
+<rect x="410" y="750" width="300" height="100" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="410" y="750" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="410" y="774" width="300" height="12" fill="#FCB401"/>
+<text x="422" y="774" fill="#0b0b0b" font-size="15" font-weight="700">favorito</text>
+<text x="422" y="800" fill="#FCB401" font-size="12" font-weight="700">fk_cod_usuario</text>
+<text x="698" y="800" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="818" fill="#FCB401" font-size="12" font-weight="700">fk_cod_produto</text>
+<text x="698" y="818" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="836" fill="#d6d6d6" font-size="12" font-weight="400">data_favorito</text>
+<text x="698" y="836" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+</g>
+<g>
+<rect x="410" y="884" width="300" height="100" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="410" y="884" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="410" y="908" width="300" height="12" fill="#FCB401"/>
+<text x="422" y="908" fill="#0b0b0b" font-size="15" font-weight="700">secao_home_produto</text>
+<text x="422" y="934" fill="#FCB401" font-size="12" font-weight="700">fk_cod_secao</text>
+<text x="698" y="934" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="952" fill="#FCB401" font-size="12" font-weight="700">fk_cod_produto</text>
+<text x="698" y="952" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="422" y="970" fill="#d6d6d6" font-size="12" font-weight="400">posicao</text>
+<text x="698" y="970" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+</g>
+<g>
+<rect x="780" y="78" width="300" height="100" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="780" y="78" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="780" y="102" width="300" height="12" fill="#FCB401"/>
+<text x="792" y="102" fill="#0b0b0b" font-size="15" font-weight="700">carrinho</text>
+<text x="792" y="128" fill="#FCB401" font-size="12" font-weight="700">cod_carrinho</text>
+<text x="1068" y="128" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="792" y="146" fill="#d6d6d6" font-size="12" font-weight="400">fk_cod_usuario</text>
+<text x="1068" y="146" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="792" y="164" fill="#d6d6d6" font-size="12" font-weight="400">data_criacao</text>
+<text x="1068" y="164" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+</g>
+<g>
+<rect x="780" y="212" width="300" height="118" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="780" y="212" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="780" y="236" width="300" height="12" fill="#FCB401"/>
+<text x="792" y="236" fill="#0b0b0b" font-size="15" font-weight="700">item_carrinho</text>
+<text x="792" y="262" fill="#FCB401" font-size="12" font-weight="700">fk_cod_carrinho</text>
+<text x="1068" y="262" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="792" y="280" fill="#FCB401" font-size="12" font-weight="700">fk_cod_variacao</text>
+<text x="1068" y="280" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="792" y="298" fill="#d6d6d6" font-size="12" font-weight="400">quantidade</text>
+<text x="1068" y="298" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="792" y="316" fill="#d6d6d6" font-size="12" font-weight="400">data_adicao</text>
+<text x="1068" y="316" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+</g>
+<g>
+<rect x="780" y="364" width="300" height="118" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="780" y="364" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="780" y="388" width="300" height="12" fill="#FCB401"/>
+<text x="792" y="388" fill="#0b0b0b" font-size="15" font-weight="700">checkout_carrinho</text>
+<text x="792" y="414" fill="#FCB401" font-size="12" font-weight="700">fk_cod_carrinho</text>
+<text x="1068" y="414" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="792" y="432" fill="#d6d6d6" font-size="12" font-weight="400">cep</text>
+<text x="1068" y="432" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="792" y="450" fill="#d6d6d6" font-size="12" font-weight="400">metodo</text>
+<text x="1068" y="450" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="792" y="468" fill="#d6d6d6" font-size="12" font-weight="400">cliente_json</text>
+<text x="1068" y="468" fill="#8f8f8f" font-size="11" text-anchor="end">longtext</text>
+</g>
+<g>
+<rect x="1150" y="78" width="300" height="154" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="1150" y="78" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="1150" y="102" width="300" height="12" fill="#FCB401"/>
+<text x="1162" y="102" fill="#0b0b0b" font-size="15" font-weight="700">pedido</text>
+<text x="1162" y="128" fill="#FCB401" font-size="12" font-weight="700">cod_pedido</text>
+<text x="1438" y="128" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="146" fill="#ffd166" font-size="12" font-weight="400">fk_cod_usuario</text>
+<text x="1438" y="146" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="164" fill="#d6d6d6" font-size="12" font-weight="400">data_pedido</text>
+<text x="1438" y="164" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+<text x="1162" y="182" fill="#d6d6d6" font-size="12" font-weight="400">status</text>
+<text x="1438" y="182" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="1162" y="200" fill="#d6d6d6" font-size="12" font-weight="400">valor_total</text>
+<text x="1438" y="200" fill="#8f8f8f" font-size="11" text-anchor="end">decimal</text>
+<text x="1162" y="218" fill="#d6d6d6" font-size="12" font-weight="400">observacao</text>
+<text x="1438" y="218" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+</g>
+<g>
+<rect x="1150" y="266" width="300" height="118" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="1150" y="266" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="1150" y="290" width="300" height="12" fill="#FCB401"/>
+<text x="1162" y="290" fill="#0b0b0b" font-size="15" font-weight="700">item_pedido</text>
+<text x="1162" y="316" fill="#FCB401" font-size="12" font-weight="700">fk_cod_pedido</text>
+<text x="1438" y="316" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="334" fill="#FCB401" font-size="12" font-weight="700">fk_cod_variacao</text>
+<text x="1438" y="334" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="352" fill="#d6d6d6" font-size="12" font-weight="400">quantidade</text>
+<text x="1438" y="352" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="370" fill="#d6d6d6" font-size="12" font-weight="400">preco_unitario</text>
+<text x="1438" y="370" fill="#8f8f8f" font-size="11" text-anchor="end">decimal</text>
+</g>
+<g>
+<rect x="1150" y="418" width="300" height="154" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="1150" y="418" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="1150" y="442" width="300" height="12" fill="#FCB401"/>
+<text x="1162" y="442" fill="#0b0b0b" font-size="15" font-weight="700">pedido_checkout</text>
+<text x="1162" y="468" fill="#FCB401" font-size="12" font-weight="700">fk_cod_pedido</text>
+<text x="1438" y="468" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="486" fill="#d6d6d6" font-size="12" font-weight="400">metodo</text>
+<text x="1438" y="486" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="1162" y="504" fill="#d6d6d6" font-size="12" font-weight="400">parcelas</text>
+<text x="1438" y="504" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="522" fill="#d6d6d6" font-size="12" font-weight="400">cep</text>
+<text x="1438" y="522" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="1162" y="540" fill="#d6d6d6" font-size="12" font-weight="400">frete</text>
+<text x="1438" y="540" fill="#8f8f8f" font-size="11" text-anchor="end">decimal</text>
+<text x="1162" y="558" fill="#d6d6d6" font-size="12" font-weight="400">cliente_json</text>
+<text x="1438" y="558" fill="#8f8f8f" font-size="11" text-anchor="end">longtext</text>
+</g>
+<g>
+<rect x="1150" y="606" width="300" height="100" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="1150" y="606" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="1150" y="630" width="300" height="12" fill="#FCB401"/>
+<text x="1162" y="630" fill="#0b0b0b" font-size="15" font-weight="700">crm_cliente</text>
+<text x="1162" y="656" fill="#FCB401" font-size="12" font-weight="700">fk_cod_usuario</text>
+<text x="1438" y="656" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="674" fill="#d6d6d6" font-size="12" font-weight="400">cidade</text>
+<text x="1438" y="674" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="1162" y="692" fill="#d6d6d6" font-size="12" font-weight="400">vip</text>
+<text x="1438" y="692" fill="#8f8f8f" font-size="11" text-anchor="end">tinyint</text>
+</g>
+<g>
+<rect x="1150" y="740" width="300" height="136" rx="8" fill="#171717" stroke="#3a3a3a"/>
+<rect x="1150" y="740" width="300" height="36" rx="8" fill="#FCB401"/>
+<rect x="1150" y="764" width="300" height="12" fill="#FCB401"/>
+<text x="1162" y="764" fill="#0b0b0b" font-size="15" font-weight="700">crm_historico</text>
+<text x="1162" y="790" fill="#FCB401" font-size="12" font-weight="700">cod_historico</text>
+<text x="1438" y="790" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="808" fill="#ffd166" font-size="12" font-weight="400">fk_cod_cliente</text>
+<text x="1438" y="808" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="826" fill="#ffd166" font-size="12" font-weight="400">fk_cod_admin</text>
+<text x="1438" y="826" fill="#8f8f8f" font-size="11" text-anchor="end">int</text>
+<text x="1162" y="844" fill="#d6d6d6" font-size="12" font-weight="400">mensagem</text>
+<text x="1438" y="844" fill="#8f8f8f" font-size="11" text-anchor="end">varchar</text>
+<text x="1162" y="862" fill="#d6d6d6" font-size="12" font-weight="400">data_registro</text>
+<text x="1438" y="862" fill="#8f8f8f" font-size="11" text-anchor="end">datetime</text>
+</g>
+</svg>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nu Corre — Guia de Design e Identidade Visual</title>
+<style>
+  :root { --y:#FCB401; --k:#050505; --g:#242424; --s:#1A1A1A; --m:#6b6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; color:#1a1a1a; background:#fff; }
+  .cover { height:257mm; background:var(--k); color:#fff; padding:26mm 20mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .brand { font-family:Bangers, Impact, sans-serif; color:var(--y); font-size:76px; letter-spacing:2px; margin:0; }
+  .tag { color:var(--y); font-size:16px; letter-spacing:3px; text-transform:uppercase; }
+  .cover h1 { font-size:38px; line-height:1.1; margin:6mm 0; }
+  .kicker { display:inline-block; background:var(--y); color:var(--k); font-weight:700; padding:6px 12px; border-radius:4px; font-size:12px; letter-spacing:1px; }
+  .meta { color:#cfcfcf; font-size:13px; line-height:1.8; }
+  .page { padding:16mm 18mm; page-break-before:always; }
+  h2 { font-size:23px; border-left:8px solid var(--y); padding-left:10px; margin:0 0 5mm; }
+  h3 { font-size:15px; margin:5mm 0 2mm; color:var(--g); }
+  p,li { font-size:12px; line-height:1.6; }
+  table { width:100%; border-collapse:collapse; margin:3mm 0 5mm; font-size:11px; }
+  th { background:var(--k); color:#fff; text-align:left; padding:6px 8px; }
+  td { border-bottom:1px solid #ddd; padding:5px 8px; vertical-align:top; }
+  .swatches { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin:4mm 0 6mm; }
+  .sw { border-radius:8px; overflow:hidden; border:1px solid #e2e2e2; }
+  .sw .chip { height:26mm; }
+  .sw .lab { padding:3mm; font-size:10px; line-height:1.4; }
+  .sw .lab b { display:block; font-size:11px; }
+  .type-sample { border:1px solid #e2e2e2; border-radius:8px; padding:5mm; margin:3mm 0; }
+  .bangers { font-family:Bangers, Impact, sans-serif; color:var(--k); font-size:34px; letter-spacing:1px; }
+  .anton { font-family:Anton, Impact, sans-serif; font-size:27px; text-transform:uppercase; }
+  .mont { font-family:Montserrat, Arial, sans-serif; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+  .shot { border:1px solid #ddd; border-radius:6px; overflow:hidden; }
+  .shot img { width:100%; display:block; }
+  .shot span { display:block; padding:2.5mm 3mm; font-size:10px; color:#555; background:#fafafa; }
+  .note { background:#fff7db; border-left:6px solid var(--y); padding:4mm 5mm; font-size:11.5px; }
+  .button-row { display:flex; gap:3mm; margin:3mm 0; }
+  .btn { padding:3mm 7mm; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .btn-primary { background:var(--y); color:var(--k); }
+  .btn-secondary { background:var(--g); color:var(--y); }
+  .btn-danger { background:#D32F2F; color:#fff; }
+  .swatch-text { font-family:monospace; font-size:10px; color:#777; }
+  footer { margin-top:8mm; border-top:1px solid #ddd; padding-top:3mm; color:#888; font-size:10px; }
+  @page { size:A4; margin:0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <p class="tag">Manual de marca · Projeto Integrador</p>
+    <p class="brand">NUCORRE</p>
+  </div>
+  <div>
+    <span class="kicker">GUIA DE DESIGN E IDENTIDADE VISUAL</span>
+    <h1>Energia urbana, movimento e contraste para uma loja esportiva digital</h1>
+    <p class="meta">
+      Equipe Quarteto Codástico<br>
+      Matheus Gomes Galvão · Gabriel Silva Santos · Vitor Silva Costa<br>
+      Figma: figma.com/design/ZG4zLBUuGAgN3VFK4qVqpQ<br>
+      Uso acadêmico · 06/12/2026
+    </p>
+  </div>
+</section>
+
+<section class="page">
+  <h2>1. Conceito</h2>
+  <p>A identidade do <strong>Nu Corre</strong> é <strong>urbana e esportiva</strong>: fala de movimento, velocidade e energia de rua, sem perder a clareza de uma loja digital.</p>
+  <p><strong>Palavras-chave:</strong> energia, corrida, streetwear, atitude, contraste.</p>
+  <p><strong>Tom de voz:</strong> direto, motivador e curto — “ENCONTRE SEU RITMO.”, “CONFIRA OS PRODUTOS →”.</p>
+
+  <h2>2. Marca</h2>
+  <p>Não existe arquivo vetorial oficial de logo. A marca é aplicada como <strong>wordmark textual “NUCORRE”</strong>, em caixa alta, na fonte <strong>Bangers</strong>, na cor amarela <code>#FCB401</code>, com leve inclinação e aparência de pincel/graffiti.</p>
+  <div class="type-sample" style="background:#050505; text-align:center;">
+    <span class="bangers" style="color:#FCB401; font-size:60px;">NUCORRE</span>
+  </div>
+  <p><strong>Área de proteção:</strong> margem mínima equivalente à altura da letra “N”. Não aplicar sombra, contorno ou gradiente; não alterar inclinação, fonte ou cor.</p>
+
+  <h2>3. Paleta de cores</h2>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#FCB401"></div><div class="lab"><b>Amarelo Corre</b><span class="swatch-text">#FCB401</span><br>Destaque, botões, marca</div></div>
+    <div class="sw"><div class="chip" style="background:#050505"></div><div class="lab"><b>Preto</b><span class="swatch-text">#050505</span><br>Fundo principal</div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF; border-bottom:1px solid #eee"></div><div class="lab"><b>Branco</b><span class="swatch-text">#FFFFFF</span><br>Texto e contraste</div></div>
+    <div class="sw"><div class="chip" style="background:#242424"></div><div class="lab"><b>Cinza Grafite</b><span class="swatch-text">#242424</span><br>Cards e superfícies</div></div>
+    <div class="sw"><div class="chip" style="background:#D99500"></div><div class="lab"><b>Amarelo Escuro</b><span class="swatch-text">#D99500</span><br>Hover e variações</div></div>
+    <div class="sw"><div class="chip" style="background:#1F1F1F"></div><div class="lab"><b>Card</b><span class="swatch-text">#1F1F1F</span><br>Cards de produto</div></div>
+    <div class="sw"><div class="chip" style="background:#2E7D32"></div><div class="lab"><b>Sucesso</b><span class="swatch-text">#2E7D32</span><br>Feedback positivo</div></div>
+    <div class="sw"><div class="chip" style="background:#D32F2F"></div><div class="lab"><b>Erro</b><span class="swatch-text">#D32F2F</span><br>Feedback de erro</div></div>
+  </div>
+  <p><strong>Combinação principal:</strong> preto <code>#050505</code> + amarelo <code>#FCB401</code> + branco <code>#FFFFFF</code>. O amarelo é a energia da marca; o preto dá o aspecto urbano; o branco garante legibilidade.</p>
+
+  <h2>4. Tipografia</h2>
+  <div class="type-sample"><span class="bangers" style="font-size:40px;">Bangers — NUCORRE</span><p>Marca / wordmark: caixa alta, inclinada.</p></div>
+  <div class="type-sample"><span class="anton">Anton — Títulos e chamadas</span><p>Títulos: caixa alta, sem espaçamento extra.</p></div>
+  <div class="type-sample mont"><strong>Montserrat — textos e botões.</strong><p>Textos corridos em Regular; botões e interface em Bold.</p></div>
+  <table>
+    <tr><th>Elemento</th><th>Fonte</th><th>Tamanho</th></tr>
+    <tr><td>Logo</td><td>Bangers</td><td>Variável</td></tr>
+    <tr><td>H1</td><td>Anton</td><td>70 px</td></tr>
+    <tr><td>H2</td><td>Anton</td><td>44 px</td></tr>
+    <tr><td>H3</td><td>Anton</td><td>36 px</td></tr>
+    <tr><td>Parágrafo</td><td>Montserrat</td><td>24 px</td></tr>
+    <tr><td>Botões</td><td>Montserrat Bold</td><td>18 px</td></tr>
+    <tr><td>Textos menores</td><td>Montserrat</td><td>14 px</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>5. Componentes</h2>
+  <h3>Botões</h3>
+  <div class="button-row">
+    <span class="btn btn-primary">Comprar agora</span>
+    <span class="btn btn-secondary">Ver detalhes</span>
+    <span class="btn btn-danger">Remover</span>
+  </div>
+  <p>Primário em amarelo; secundário em grafite; perigo em vermelho. Um único botão primário por tela.</p>
+
+  <h3>Cards e espaçamento</h3>
+  <p>Cards com fundo <code>#1F1F1F</code>, borda sutil e cantos arredondados. Imagem em proporção 1:1 no catálogo; preço em amarelo; nome em branco. Base de espaçamento de <strong>8 px</strong> (8, 16, 24, 32, 48, 64).</p>
+
+  <h3>Estados e feedbacks</h3>
+  <table>
+    <tr><th>Estado</th><th>Tratamento</th></tr>
+    <tr><td>Sucesso</td><td>Alerta verde com texto curto</td></tr>
+    <tr><td>Erro</td><td>Alerta vermelho com instrução de correção</td></tr>
+    <tr><td>Vazio</td><td>Texto explicativo + ação</td></tr>
+    <tr><td>Carregando</td><td>Botão desabilitado com texto de ação</td></tr>
+  </table>
+
+  <h3>Iconografia</h3>
+  <p>Ícones lineares, traço médio, cor amarela ou branca: conta, carrinho, busca, setas e fechar. Todo ícone interativo tem rótulo acessível.</p>
+
+  <h2>6. Responsividade e acessibilidade</h2>
+  <table>
+    <tr><th>Faixa</th><th>Comportamento</th></tr>
+    <tr><td>Desktop (≥ 1200 px)</td><td>Grid de 3 a 4 colunas, navbar completa</td></tr>
+    <tr><td>Tablet (768–1199 px)</td><td>Grid de 2 colunas, navbar adaptada</td></tr>
+    <tr><td>Mobile (&lt; 768 px)</td><td>1 coluna, navegação compacta, botões em largura total</td></tr>
+  </table>
+  <ul>
+    <li>Alvos de toque com pelo menos 44 px.</li>
+    <li>Um <code>h1</code> por página e <code>alt</code> em todas as imagens de produto.</li>
+    <li>Contraste alto; o amarelo não é o único indicador de estado.</li>
+    <li>Foco visível em links e controles.</li>
+  </ul>
+
+  <h2>7. O que evitar</h2>
+  <ul>
+    <li>Usar a marca em cores fora da paleta.</li>
+    <li>Texto longo em amarelo sobre fundo claro.</li>
+    <li>Múltiplos botões primários competindo na mesma tela.</li>
+    <li>Imagens de produto distorcidas ou sem <code>alt</code>.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h2>8. Aplicações reais</h2>
+  <div class="shots">
+    <div class="shot"><img src="../../assets/screenshots/home-desktop.png" alt="Home desktop"><span>Home — desktop</span></div>
+    <div class="shot"><img src="../../assets/screenshots/home-mobile.png" alt="Home mobile"><span>Home — mobile</span></div>
+    <div class="shot"><img src="../../assets/screenshots/catalogo.png" alt="Catálogo"><span>Catálogo</span></div>
+    <div class="shot"><img src="../../assets/screenshots/produto.png" alt="Produto"><span>Detalhe do produto</span></div>
+    <div class="shot"><img src="../../assets/screenshots/carrinho-logado.png" alt="Carrinho"><span>Carrinho</span></div>
+    <div class="shot"><img src="../../assets/screenshots/checkout-pix.png" alt="Checkout Pix"><span>Checkout Pix</span></div>
+    <div class="shot"><img src="../../assets/screenshots/admin-clientes.png" alt="Admin clientes"><span>Admin — clientes</span></div>
+    <div class="shot"><img src="../../assets/screenshots/admin-produtos.png" alt="Admin produtos"><span>Admin — produtos</span></div>
+  </div>
+  <div class="note" style="margin-top:6mm;">
+    <strong>Referência:</strong> protótipo no Figma em figma.com/design/ZG4zLBUuGAgN3VFK4qVqpQ/Projeto-Integrador---Nu-Corre. As telas acima são capturas reais da aplicação.
+  </div>
+  <footer>Nu Corre — Guia de Design e Identidade Visual · Uso acadêmico · Documento gerado a partir de docs/IDENTIDADE_VISUAL.md</footer>
+</section>
+
+</body>
+</html>

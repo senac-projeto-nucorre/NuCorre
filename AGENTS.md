@@ -1,266 +1,303 @@
 # AGENTS.md
 
-Instructions for AI coding agents working on this repository. Read this file fully before making any change.
+Instruções para agentes de IA que trabalham neste repositório. Leia este arquivo por completo antes de alterar qualquer coisa.
 
-## Project overview
+> **Idioma:** a interface e a documentação do projeto são em português do Brasil (pt-BR). Código, nomes de funções, tabelas, variáveis e comentários técnicos permanecem em inglês.
 
-**Nu Corre** is an e-commerce web platform for a small sportswear store that used to sell only through WhatsApp. The goal is to organize products, stock and orders, and to give customers a practical buying experience.
+---
 
-- **Users:** customers (people interested in sportswear) and store staff (administrators and employees).
-- **Usage:** desktop and mobile browsers. The interface must be responsive.
-- **Language:** the user interface is in Brazilian Portuguese (pt-BR). Code, comments, commit messages and technical documentation are in English.
+## 1. PRD — Product Requirements Document
 
-The storefront is implemented today: home, product catalog, search, product detail with variations, cart, login/registration and a simulated checkout (Pix and card). The administrative area is still a placeholder.
+### 1.1 Visão
 
-## Tech stack
+O **Nu Corre** é uma plataforma de e-commerce para uma pequena loja de roupas esportivas que vendia pelo WhatsApp. O objetivo é centralizar catálogo, estoque, carrinho, checkout e relacionamento com clientes em uma experiência digital simples, responsiva e com identidade urbana/esportiva.
 
-- **Frontend:** PHP templates, HTML, CSS, Bootstrap 5.3.3 (CDN) and vanilla JavaScript
-- **Backend:** PHP with PDO
-- **Database:** MySQL
-- **Local environment:** XAMPP (see `docs/SETUP_XAMPP.md`)
+### 1.2 Problema
 
-There is no build step, bundler or package manager. Bootstrap CSS/JS and Google Fonts are loaded from CDNs referenced by the shared `head.php` and `footer.php` components; icons are inline SVG.
+A loja não tinha um canal próprio para organizar produtos, variações, estoque e pedidos. A comunicação e o fechamento de vendas dependiam de conversas manuais, o que dificultava a escala e a conferência de disponibilidade.
 
-Do not introduce new frameworks, libraries or build tools without asking first.
+### 1.3 Público-alvo
 
-## Repository structure
+| Persona | Necessidades principais |
+|---|---|
+| Cliente | Encontrar produtos, conferir tamanho/cor/estoque, montar carrinho e finalizar a compra |
+| Administrador | Gerenciar produtos, preços, disponibilidade, clientes e histórico de atendimento |
+| Funcionário | Apoiar a operação da loja, sem permissão para alterar produtos ou preços |
+
+### 1.4 Objetivos do produto
+
+- Oferecer uma vitrine digital responsiva com categorias, busca e detalhe de produto.
+- Controlar estoque por variação (tamanho + cor).
+- Permitir carrinho persistente por conta e checkout simulado com Pix ou cartão.
+- Registrar pedidos e baixar estoque de forma transacional.
+- Dar ao administrador uma área para produtos e CRM de clientes.
+- Manter a identidade visual urbana/esportiva da marca.
+
+### 1.5 Escopo implementado
+
+| Área | Status | Observações |
+|---|---|---|
+| Cadastro, login e logout | Implementado | Senha com `password_hash()` e `password_verify()`; sessão com `nc_` |
+| Catálogo e home | Implementado | Produtos ativos, seções da home e banners |
+| Busca e filtro por categoria | Implementado | Busca textual e categorias derivadas do nome |
+| Detalhe do produto | Implementado | Variações de tamanho/cor, estoque e produtos relacionados |
+| Carrinho | Implementado | Persistido no MySQL, um carrinho por usuário, validação de estoque |
+| Checkout Pix/cartão | Implementado (simulação) | Registra pedido pendente; não há gateway real |
+| Pedido e itens | Implementado | `pedido`, `item_pedido`, `pedido_checkout` |
+| Baixa de estoque | Implementado | Trigger no banco ao inserir `item_pedido` |
+| CSRF | Implementado | Token de sessão validado em todo POST |
+| Área administrativa — clientes | Implementado | Listagem, busca, filtro, cadastro, edição, status, histórico e pedidos |
+| Área administrativa — produtos | Implementado | Cadastro com variações, foto, preço, status e histórico de preço |
+| Favoritos | Não implementado | A tabela `favorito` existe, mas não há interface |
+| Histórico de pedidos do cliente | Não implementado | O cliente não tem uma tela própria de pedidos |
+| Dashboard administrativo | Não implementado | Não há tela de indicadores |
+| CRUD de categorias/marcas | Não implementado | Categorias e marcas vêm do seed/banco |
+| Gestão de status de pedidos | Não implementado | O admin só visualiza pedidos por cliente |
+| Edição de estoque após o cadastro | Parcial | O estoque é informado na criação; não há tela de ajuste posterior |
+| Login social | Não implementado | Botões são apenas demonstrativos |
+| Pagamento real | Fora do escopo | Não integrar gateway sem aprovação explícita |
+| E-mail/SMS | Fora do escopo | Não há envio de mensagens |
+
+### 1.6 Fora do escopo
+
+- Aplicativo mobile nativo.
+- Sistema próprio de entrega ou integração com transportadoras.
+- Atendimento telefônico.
+- Recomendação por IA.
+- Gateway de pagamento real, processamento de cartão ou provedor Pix.
+- Envio transacional de e-mail/SMS.
+- Qualquer funcionalidade não aprovada pela equipe.
+
+### 1.7 Métricas de sucesso
+
+- Cliente consegue navegar, escolher variação e finalizar um pedido simulado sem erro.
+- Estoque é validado no servidor e atualizado após o pedido.
+- Administrador consegue cadastrar/editar produto e consultar clientes.
+- Interface funciona em desktop e mobile.
+- Nenhum dado sensível de cartão é persistido.
+
+### 1.8 Roadmap (não implementado)
+
+1. Tela de favoritos para o cliente.
+2. Histórico de pedidos do cliente.
+3. Dashboard administrativo com indicadores.
+4. CRUD de categorias e marcas.
+5. Gestão de status de pedidos.
+6. Ajuste de estoque pela área administrativa.
+7. Testes automatizados e pipeline de CI.
+8. Gateway de pagamento real (somente com aprovação).
+
+---
+
+## 2. TECH — Documento Técnico
+
+### 2.1 Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Front-end | PHP templates, HTML5, CSS3, Bootstrap 5.3.3 (CDN), JavaScript vanilla |
+| Back-end | PHP 8.1+, PDO |
+| Banco | MySQL 8.0.16+ / MariaDB 10.4+ (InnoDB, utf8mb4) |
+| Ambiente local | XAMPP (Apache + MySQL) |
+| Build | Não há bundler, npm ou etapa de build |
+
+### 2.2 Arquitetura
 
 ```text
-frontend/                 → storefront rendered by PHP
-  index.php               → home page
-  components/             → shared partials: head, navbar, footer, product_card
-  pages/                  → one file per screen; admin/ is still a placeholder
-  css/styles.css          → design tokens and nc-* components
-  js/main.js              → vanilla JS enhancements (masks, Pix, size picker)
-  assets/                 → icons, images and logos (SVG placeholders)
-backend/
-  config/                 → database.example.php (never commit database.php)
-  services/               → catalog_service.php, cart_service.php
-  controllers/            → reserved, currently empty
-  models/                 → reserved, currently empty
-database/                 → schema, migrations and seed scripts
-docs/                     → project documentation
-.github/                  → repository governance
-index.php                 → redirects to frontend/
-```
-
-Keep these responsibilities separated. **Never mix HTML, SQL queries, business rules and styles in the same file.** The structure may evolve during the course, so check `docs/ARQUITETURA.md` before creating new folders.
-
-## Architecture and request flow
-
-```text
-Browser
+Navegador
   ↓
-frontend/index.php or frontend/pages/*.php   (markup + page state)
+frontend/index.php ou frontend/pages/*.php   (markup + estado da página)
   ↓
-backend/services/*.php                        (business rules, session, stock)
+backend/services/*.php                        (regras de negócio, sessão, estoque)
   ↓
 PDO → MySQL
 ```
 
-- Pages never talk to MySQL directly. They require a service (`backend/services/cart_service.php`, which loads `catalog_service.php`) and call its `nc_` functions.
-- `nc_get_pdo()` returns `null` when `backend/config/database.php` does not exist. In that case the catalog falls back to the clearly marked seed data in `nc_seed_products()`, so the interface still renders during local preview.
-- Cart and checkout state live in the session: `$_SESSION['nc_cart']`, `$_SESSION['nc_cep']` and `$_SESSION['nc_checkout']`. Always call `nc_ensure_session()` before touching them.
-- The authenticated user is stored in `$_SESSION['nc_user']`.
+- Páginas não devem abrir conexão PDO diretamente. Exceção histórica: `login.php` e `cadastro.php` ainda têm consultas inline.
+- `backend/config/connection.php` expõe `nc_get_pdo()`; se o banco estiver indisponível, responde 503.
+- O carrinho é persistido no MySQL. A sessão guarda identidade, papel e token CSRF.
+- A área administrativa usa `backend/services/admin_service.php` e `frontend/pages/admin/`.
 
-## Documentation (read before implementing)
-
-- `docs/PROJECT_DEFINITION.md`: team, application definition, initial features and database entities.
-- `docs/ARQUITETURA.md`: folder responsibilities and the flow between interface, PHP and MySQL.
-- `docs/IDENTIDADE_VISUAL.md`: full visual identity (logo, palette, typography).
-- `docs/GIT_WORKFLOW.md`: branch and commit workflow. Follow it.
-- `docs/SETUP_XAMPP.md`: how to run the project locally.
-
-If this file conflicts with those documents, stop and ask instead of guessing.
-
-## Running the project
-
-The project runs on XAMPP (Apache + MySQL). Follow `docs/SETUP_XAMPP.md` to start the services and import the SQL scripts from `database/`.
-
-- Open `http://localhost/NuCorre/`; the repository `index.php` redirects to `frontend/`.
-- Copy `backend/config/database.example.php` to `backend/config/database.php` and adjust the credentials. This file is git-ignored.
-- Without `database.php`, the catalog uses seed data and login/registration only validate the forms. Test both states (with and without the database configured) when the change touches data.
-
-There is no automated test suite yet. Test changes manually in the browser, on both mobile and desktop widths, before considering a task finished.
-
-## Scope
-
-### In scope
-
-- User registration and login
-- Product catalog with categories and brands
-- Product search and category filtering
-- Product detail with size/color variations and stock
-- Favorites
-- Shopping cart
-- Checkout flow with payment method selection (Pix and card)
-- Stock management and price updates
-- Administrative area
-
-### Out of scope (do not build)
-
-- Native mobile app
-- Own delivery system or carrier integrations
-- Phone support features
-- AI-based recommendation system
-- Real payment gateway, card processing or Pix provider integration (the current checkout is a UI simulation)
-- Transactional email or SMS sending
-
-Do not add features outside this scope without explicit approval.
-
-## Business rules
-
-Enforce these rules in the **PHP/database layer**, not only in the interface:
-
-1. Only administrators can create, edit or delete products and change prices.
-2. Products with no stock cannot be added to the cart or purchased. Stock is controlled per variation (`produto_variacao.quantidade_estoque`) and must be validated on the server before adding or updating cart items.
-3. A user must have an account and be logged in to use certain features (favorites, checkout).
-4. Stock must be updated correctly whenever an order is placed or an admin changes it.
-5. Products are soft-deleted (`produto.ativo = false`) so past orders keep their references.
-
-## Frontend conventions
-
-Every page is a PHP template and follows the same order:
-
-1. Require the needed service and call `nc_ensure_session()`.
-2. Compute page state (cart count, results, feedback) before any output.
-3. Set `$pageTitle`, `$basePath` (`''` for the root page, `'../'` for pages in `frontend/pages/`) and `$activeNav` (`inicio`, `produtos`, `buscar` or `''`).
-4. Require `components/head.php` and `components/navbar.php`.
-5. Render the page inside `<main class="flex-grow-1 ...">`.
-6. Set `$centeredFooter` when needed and require `components/footer.php` last.
-
-Rules:
-
-- Build every internal link and asset path with `$basePath`; never hardcode `../`.
-- Escape all dynamic output with `htmlspecialchars($value, ENT_QUOTES, 'UTF-8')`. Cast IDs with `(int)` and format money with `nc_format_brl()`.
-- Reuse `nc_render_product_card()` instead of duplicating product card markup.
-- Shared partials live in `frontend/components/`. One component per file, defaults via `??`, and a docblock listing the variables it expects.
-- Server-side feedback uses `$feedback = ['type' => 'success'|'error', 'text' => '...']` rendered with `role="alert"`. Forms post to the same page; checkout transitions use `header('Location: ...')` followed by `exit`.
-- Handle loading, empty and error states on every screen that shows data.
-- Follow accessibility basics: semantic HTML, one `h1` per page, alt text on images, `aria-label` on icon-only controls, sufficient contrast and keyboard navigation.
-
-### CSS
-
-- Bootstrap utilities come first; custom components use the `nc-` prefix.
-- All colors and fonts must come from the CSS variables in `:root`. Do not add new hex values in pages or components.
-- Reusable surfaces already exist: `nc-frame` (media frame), `nc-product-card`, `nc-auth-card`, `nc-checkout-panel`, `nc-light-box`, `nc-white-box`.
-- Reusable buttons already exist: `btn-nc-primary`, `btn-nc-gold`, `btn-nc-dark`, `btn-nc-filter`.
-- Inputs use `nc-input` with labels using `nc-label`.
-- Avoid inline `style` attributes except for one-off layout values such as `aspect-ratio`.
-
-### JavaScript
-
-- Vanilla JS only, in `frontend/js/main.js`, loaded by the footer component. No inline scripts and no new libraries.
-- Hook behavior through `data-nc-*` attributes (`data-nc-mask`, `data-nc-social`, `data-pix-code`).
-- Treat JS as progressive enhancement: the page must still work with the scripts disabled.
-- User-facing messages are in pt-BR; identifiers and comments in English.
-
-## Backend and data conventions
-
-- Services expose `nc_` snake_case functions (`nc_get_cart_items`, `nc_add_to_cart`, `nc_search_products`).
-- Use PDO with prepared statements for every query. Never concatenate user input into SQL.
-- Never open a PDO connection inside a page. New database access belongs in `backend/services/`. (`login.php` and `cadastro.php` still contain inline queries from the first implementation; migrate them to a service when touching that code.)
-- Seed data is allowed only inside clearly marked functions such as `nc_seed_products()`. Never scatter invented products, prices or stock values across pages.
-- Session keys are namespaced with `nc_`. Do not rename or repurpose them without checking every page that reads them.
-
-### Database schema
-
-- Names are in pt-BR snake_case: `cod_*` for primary keys, `fk_*` for foreign keys.
-- Tables: `usuario`, `categoria`, `marca`, `produto`, `produto_variacao`, `historico_preco`, `favorito`, `carrinho`, `item_carrinho`, `pedido`, `item_pedido`.
-- Stock lives in `produto_variacao.quantidade_estoque`; product price lives in `produto.preco`.
-- Schema changes go through `database/migrations/`; seed data goes through `database/seeds/`. Ask before changing either.
-
-## Checkout flow
+### 2.3 Estrutura do repositório
 
 ```text
-pages/carrinho.php → pages/pagamento.php
-                       ├── pages/pagamento_pix.php
-                       └── pages/pagamento_cartao.php → pages/finalizar_pagamento.php
+frontend/
+  index.php
+  components/       head, navbar, footer, product_card
+  pages/            páginas do storefront
+  pages/admin/      CRM de clientes e cadastro de produtos
+  css/              styles.css e admin.css
+  js/               main.js
+  assets/           imagens, ícones e banners
+backend/
+  config/           connection.php, database.example.php
+  services/         catalog_service.php, cart_service.php, admin_service.php
+  controllers/      reservado
+  models/           reservado
+database/
+  database.sql      instalação base
+  migrations/       001, 002 e 003
+  seeds/            dados fictícios
+  testes_integracao.sql
+docs/               documentação do projeto
 ```
 
-- Payment method, CEP and customer data are kept in `$_SESSION['nc_checkout']`.
-- The current checkout is a simulation: it validates the forms, clears the cart on confirmation and never persists card numbers or CVV.
-- Do not integrate a real payment provider or store sensitive card data without explicit approval.
+### 2.4 Banco de dados
 
-## Security (PHP and MySQL)
+- 18 tabelas: `usuario`, `categoria`, `marca`, `produto`, `produto_variacao`, `historico_preco`, `secao_home`, `secao_home_produto`, `banner`, `favorito`, `carrinho`, `item_carrinho`, `pedido`, `item_pedido`, `checkout_carrinho`, `pedido_checkout`, `crm_cliente`, `crm_historico`.
+- Estoque fica em `produto_variacao.quantidade_estoque`.
+- Preço do produto fica em `produto.preco`; o preço da compra é congelado em `item_pedido.preco_unitario`.
+- Exclusão de produto é lógica (`produto.ativo = false`).
+- Triggers aplicam regras de admin, histórico de preço, validação de estoque, baixa e devolução.
+- A instalação local usa o script base da equipe e, depois, `003_admin_crm.sql` para criar as tabelas do CRM.
 
-- Use prepared statements (PDO or MySQLi) for every query. Never concatenate user input into SQL.
-- Hash passwords with `password_hash()` and verify with `password_verify()`. Never store plain-text passwords.
-- Validate all input on the server and escape all output to prevent XSS.
-- Check the user's role on every admin route and action.
-- Never persist card numbers, CVV or other sensitive payment data.
-- Never commit credentials. Keep database settings out of version control.
-- CSRF protection is not implemented yet. Ask before adding state-changing forms that need it, and never assume the current forms are protected.
+### 2.5 Sessão e autenticação
 
-## Visual identity
+- `nc_ensure_session()` inicializa a sessão, valida o usuário ativo, atualiza `$_SESSION['nc_user']` e valida CSRF em POST.
+- Chaves: `nc_user` (`id`, `name`, `email`, `role`) e `nc_csrf`.
+- `nc_require_login()` redireciona visitantes para `login.php?necessario=1`.
+- `nc_admin_require()` exige papel `administrador`; cliente recebe 403.
+- Logout remove `nc_user`, regenera o ID da sessão e renova o CSRF.
 
-Brand feel: urban and sporty. Dark backgrounds, yellow as the energy color. Full details in `docs/IDENTIDADE_VISUAL.md`.
+### 2.6 Segurança
 
-Define colors as CSS variables (overriding Bootstrap's theme where needed). Never hardcode color values in components.
+- PDO com prepared statements.
+- `password_hash()` / `password_verify()`.
+- CSRF em todos os POST.
+- Escape de saída com `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`.
+- Validação de papel no servidor.
+- Upload de imagem limitado a JPG/PNG/WebP, 5 MB e 6000 px por lado.
+- Nunca persistir número de cartão, CVV ou validade.
+- `backend/config/database.php` é local e não deve ser versionado.
 
-| Token | HEX | Usage |
-| --- | --- | --- |
-| `brand-yellow` | `#FCB401` | Highlights, icons, calls to action |
-| `brand-black` | `#050505` | Navbar, footer, dark surfaces |
-| `brand-white` | `#FFFFFF` | Logo, text and contrast |
-| `brand-graphite` | `#242424` | Secondary backgrounds, cards |
-| `brand-surface` | `#1A1A1A` | Page background |
-| `brand-surface-card` | `#1F1F1F` | Raised surfaces |
-| `brand-light-card` | `#F2F2F2` | Light content boxes and summaries |
-| `brand-yellow-dark` | `#D99500` | Shadows, hover and pressed states |
-| `brand-muted` | `#A3A3A3` | Secondary text |
-| `brand-border-subtle` | `#333333` | Dividers and subtle borders |
-| `brand-success` | `#2E7D32` | Success alerts |
-| `brand-error` | `#D32F2F` | Error alerts |
+### 2.7 Convenções
 
-Fonts: **Bangers** for the logo, **Anton** for headings, **Montserrat** for body text and buttons (Bold for buttons). They are loaded through Google Fonts in `frontend/components/head.php` and exposed as `--font-logo`, `--font-heading` and `--font-body`.
+- Funções de serviço: `nc_` + snake_case.
+- Tabelas/colunas: pt-BR snake_case; PK `cod_*`; FK `fk_*`.
+- Componentes compartilhados em `frontend/components/`.
+- CSS customizado com prefixo `nc-`; cores e fontes via variáveis em `:root`.
+- JavaScript vanilla com atributos `data-nc-*`.
+- Toda página define `$pageTitle`, `$basePath` e `$activeNav` antes de incluir `head.php`.
 
-## Working rules for the agent
+### 2.8 Como rodar
 
-**Always:**
+1. Inicie Apache e MySQL no XAMPP.
+2. Importe o script base do banco e depois `database/migrations/003_admin_crm.sql`.
+3. Se necessário, copie `backend/config/database.example.php` para `backend/config/database.php` e ajuste.
+4. Abra `http://localhost/NuCorre/`.
+5. Cadastre uma conta pela interface ou use uma conta de teste local fornecida pela equipe.
 
-- Implement one feature or screen at a time and keep changes focused.
-- Follow the Git workflow described in `docs/GIT_WORKFLOW.md`.
-- Explain briefly what you changed and why.
-- Verify the page in the browser at mobile and desktop widths, including empty and error states.
+Consulte `docs/SETUP_XAMPP.md` e `docs/ADMIN_XAMPP.md`.
 
-**Ask before:**
+### 2.9 Dívida técnica conhecida
 
-- Adding or removing dependencies or CDN links.
-- Changing the database schema, migrations or SQL scripts.
-- Changing authentication, permissions or anything security-related.
-- Changing files in `docs/` or `.github/`.
-- Deleting files or doing large refactors.
-- Changing the checkout flow, session keys or shared components.
-- Adding a real payment integration.
+- `login.php` e `cadastro.php` ainda fazem consultas PDO inline.
+- `backend/controllers/` e `backend/models/` estão vazios.
+- Não há testes automatizados.
+- Não há dashboard, favoritos, histórico de pedidos do cliente nem CRUD de categorias/marcas.
+- O checkout é uma simulação; não há confirmação real de pagamento.
+- O `database.sql` do repositório não inclui as tabelas do CRM; a instalação precisa da migration 003.
+- A home usa IDs fixos para montar algumas seções.
 
-**Never:**
+---
 
-- Commit secrets, passwords or local configuration files (`backend/config/database.php`).
-- Bypass business rules or permission checks to make something "work".
-- Implement out-of-scope features.
-- Invent product data, prices or stock values in production code. Use clearly marked seed data only.
-- Assume missing requirements. If something is unclear, ask.
+## 3. TASKS — Backlog e status
 
-## Current state and known gaps
+| ID | Tarefa | Responsável | Prioridade | Status | Evidência |
+|---|---|---|---|---|---|
+| T-01 | Estrutura inicial do repositório e README | Gabriel | Alta | Concluído | commits de set/2026 |
+| T-02 | Definição do projeto e identidade visual | Matheus | Alta | Concluído | `docs/PROJECT_DEFINITION.md`, `docs/IDENTIDADE_VISUAL.md` |
+| T-03 | Modelagem do banco e seed | Gabriel | Alta | Concluído | `database/` |
+| T-04 | Front-end da home, catálogo e produto | Vitor | Alta | Concluído | `frontend/` |
+| T-05 | Carrinho persistente e checkout | Gabriel | Alta | Concluído | `cart_service.php`, `checkout_*` |
+| T-06 | Área administrativa de clientes | Gabriel | Alta | Concluído | `admin_service.php`, `controle_clientes.php` |
+| T-07 | Área administrativa de produtos | Gabriel | Alta | Concluído | `cadastro_produtos.php` |
+| T-08 | Integração final e ajustes visuais | Equipe | Alta | Concluído | commit de 04/12/2026 |
+| T-09 | Documentação final da entrega | Equipe | Alta | Concluído | `docs/` |
+| T-10 | Favoritos | — | Média | Planejado | tabela `favorito` |
+| T-11 | Histórico de pedidos do cliente | — | Média | Planejado | — |
+| T-12 | Dashboard administrativo | — | Média | Planejado | — |
+| T-13 | CRUD de categorias e marcas | — | Baixa | Planejado | — |
+| T-14 | Gestão de status de pedidos | — | Média | Planejado | — |
+| T-15 | Ajuste de estoque pelo admin | — | Média | Planejado | — |
+| T-16 | Testes automatizados | — | Baixa | Planejado | — |
 
-Do not treat the items below as implemented requirements; confirm with the team before working on them:
+### Critério de aceite das tarefas de documentação
 
-- The administrative area (`frontend/pages/admin/`) is empty.
-- Favorites are not implemented yet.
-- Orders are not persisted to the database: checkout only clears the session cart.
-- Stock is not decremented after a purchase.
-- Checkout is not yet restricted to logged-in users, although the business rule requires it.
-- Payment (Pix and card) is a UI simulation; the Pix code is static.
-- Social login buttons are placeholders.
-- `login.php` and `cadastro.php` still contain inline PDO queries.
+- Documento em pt-BR, com links internos válidos.
+- Conteúdo compatível com o código e o banco atuais.
+- Nenhuma promessa de funcionalidade não implementada.
+- PDFs/XLSX abrem corretamente.
+- Nenhum dado sensível ou credencial versionado.
 
-## Definition of done
+---
 
-A task is done when:
+## 4. Regras de trabalho do agente
 
-1. It meets the acceptance criteria of the feature (registration and login work, catalog and search display correctly, product detail shows variations and stock, cart works, checkout simulation completes, admins manage products, stock updates correctly, products are organized by category).
-2. It works on mobile and desktop widths.
-3. There are no PHP errors or browser console errors.
-4. Business rules and permissions are enforced in the PHP/database layer.
-5. Empty, loading and error states are handled.
+### Sempre
+
+- Implementar uma tarefa por vez e manter o escopo.
+- Seguir o fluxo de Git em `docs/GIT_WORKFLOW.md`.
+- Explicar brevemente o que mudou e por quê.
+- Verificar a interface em desktop e mobile, incluindo estados vazios e de erro.
+- Respeitar a separação entre HTML, regra de negócio, SQL e estilo.
+
+### Perguntar antes de
+
+- Adicionar/remover dependências ou links CDN.
+- Alterar schema, migrations, seeds ou scripts SQL.
+- Alterar autenticação, permissões ou qualquer item de segurança.
+- Alterar arquivos em `docs/` ou `.github/` (exceto quando a tarefa for de documentação).
+- Excluir arquivos ou fazer refatorações grandes.
+- Alterar o fluxo de checkout, chaves de sessão ou componentes compartilhados.
+- Integrar pagamento real.
+
+### Nunca
+
+- Commitar segredos, senhas ou `backend/config/database.php`.
+- Burlar regras de negócio ou permissões.
+- Implementar funcionalidades fora do escopo.
+- Inventar produtos, preços ou estoque em código de produção; usar apenas seeds claramente marcados.
+- Assumir requisitos ausentes sem perguntar.
+
+---
+
+## 5. Estado atual e lacunas conhecidas
+
+- A área administrativa está implementada para clientes e produtos.
+- Pedidos são persistidos; o estoque é baixado por trigger.
+- O checkout exige login e usa CSRF.
+- Favoritos, histórico de pedidos do cliente, dashboard, CRUD de categorias/marcas e gestão de status de pedidos não existem.
+- O pagamento é demonstrativo (Pix e cartão).
+- `login.php` e `cadastro.php` ainda têm consultas inline.
+- Não há testes automatizados.
+- O script `database.sql` precisa ser complementado por `003_admin_crm.sql` para a área administrativa funcionar em uma instalação nova.
+- O dump/instalação oficial é mantido pela equipe fora do repositório; consulte `docs/banco/DUMP_E_RESTAURACAO.md`.
+
+---
+
+## 6. Definição de pronto
+
+Uma tarefa está pronta quando:
+
+1. Atende ao critério de aceite da funcionalidade.
+2. Funciona em mobile e desktop.
+3. Não gera erros de PHP nem erros no console do navegador.
+4. Aplica as regras de negócio e permissões no servidor/banco.
+5. Trata estados vazios, de carregamento e de erro.
+6. A documentação afetada foi atualizada.
+
+---
+
+## 7. Links úteis
+
+- Repositório: https://github.com/senac-projeto-nucorre/NuCorre
+- Figma: https://www.figma.com/design/ZG4zLBUuGAgN3VFK4qVqpQ/Projeto-Integrador---Nu-Corre
+- Board: https://trello.com/b/iv0gL6Y7
+- Documentação: `docs/README.md`
+- Requisitos: `docs/REQUISITOS.md`
+- Cronograma: `docs/CRONOGRAMA.md`
+- Setup XAMPP: `docs/SETUP_XAMPP.md`
+- Administração: `docs/ADMIN_XAMPP.md`
+- Banco: `docs/banco/DICIONARIO_DE_DADOS.md`, `docs/banco/MER.md`, `docs/banco/DER.svg`
+- Artefatos: `docs/artefatos/` (PDFs e XLSX)

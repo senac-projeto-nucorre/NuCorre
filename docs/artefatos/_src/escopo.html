@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nu Corre — Escopo do Projeto</title>
+<style>
+  :root { --y:#FCB401; --k:#050505; --g:#242424; --m:#5b5b5b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Arial, sans-serif; color:#1a1a1a; background:#fff; }
+  .cover { height: 257mm; display:flex; flex-direction:column; justify-content:space-between; background:var(--k); color:#fff; padding: 26mm 20mm; }
+  .brand { font-family: Bangers, Impact, sans-serif; color:var(--y); font-size: 64px; letter-spacing: 2px; margin:0; }
+  .tag { color:var(--y); font-size: 18px; letter-spacing: 3px; text-transform: uppercase; }
+  h1 { font-size: 40px; margin: 8mm 0 4mm; line-height:1.1; }
+  .cover h1 { color:#fff; font-size: 44px; }
+  .meta { color:#cfcfcf; font-size: 13px; line-height: 1.8; }
+  .kicker { display:inline-block; background:var(--y); color:var(--k); font-weight:700; padding: 6px 12px; border-radius: 4px; font-size:12px; letter-spacing:1px; }
+  .page { padding: 18mm 18mm; page-break-before: always; }
+  h2 { font-size: 24px; color:var(--k); border-left: 8px solid var(--y); padding-left: 10px; margin: 0 0 6mm; }
+  h3 { font-size: 16px; margin: 6mm 0 2mm; color:var(--g); }
+  p, li { font-size: 12.5px; line-height: 1.6; }
+  table { width:100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 11.5px; }
+  th { background: var(--k); color:#fff; text-align:left; padding: 7px 8px; }
+  td { border-bottom: 1px solid #ddd; padding: 6px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background:#f7f7f7; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .card { border:1px solid #e2e2e2; border-radius: 6px; padding: 5mm; }
+  .card h3 { margin-top:0; }
+  .note { background:#fff7db; border-left:6px solid var(--y); padding: 4mm 5mm; font-size:12px; }
+  .muted { color:var(--m); }
+  ul { margin: 2mm 0 4mm 5mm; padding:0; }
+  footer { margin-top: 8mm; border-top:1px solid #ddd; padding-top:3mm; color:#888; font-size:10px; }
+  @page { size: A4; margin: 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <p class="tag">Projeto Integrador · Tecnologias em Sistemas para Internet</p>
+    <p class="brand">NUCORRE</p>
+  </div>
+  <div>
+    <span class="kicker">ESCOPO DO PROJETO</span>
+    <h1>E-commerce de roupas esportivas com carrinho persistente, checkout simulado e CRM de clientes</h1>
+    <p class="meta">
+      Equipe Quarteto Codástico<br>
+      Matheus Gomes Galvão · Gabriel Silva Santos · Vitor Silva Costa<br>
+      Repositório: github.com/senac-projeto-nucorre/NuCorre<br>
+      Entrega: 04/12/2026 · Documento revisado em 06/12/2026
+    </p>
+  </div>
+</section>
+
+<section class="page">
+  <h2>1. Visão geral</h2>
+  <p>O <strong>Nu Corre</strong> é uma plataforma de e-commerce para uma pequena loja de roupas esportivas que vendia pelo WhatsApp. O projeto centraliza catálogo, variações de tamanho e cor, estoque, carrinho, checkout simulado e relacionamento com clientes em uma experiência digital responsiva, com identidade urbana e esportiva.</p>
+
+  <h2>2. Problema</h2>
+  <p>A loja não tinha um canal próprio para organizar produtos, variações, estoque e pedidos. Divulgação, conferência de disponibilidade e fechamento de venda dependiam de conversas manuais, o que dificultava a escala, o registro do histórico e a confiança do cliente.</p>
+
+  <h2>3. Solução proposta</h2>
+  <p>Uma aplicação web própria que permite ao cliente navegar, conferir tamanho/cor/estoque e finalizar o pedido, e ao administrador gerenciar produtos, preços, disponibilidade e clientes em um painel dedicado.</p>
+
+  <h2>4. Público-alvo</h2>
+  <table>
+    <tr><th>Persona</th><th>Necessidades principais</th></tr>
+    <tr><td>Cliente</td><td>Encontrar produtos, conferir variações e estoque, montar carrinho e finalizar a compra</td></tr>
+    <tr><td>Administrador</td><td>Gerenciar produtos, preços, disponibilidade, clientes e histórico de atendimento</td></tr>
+    <tr><td>Funcionário</td><td>Apoiar a operação, sem permissão para alterar produtos ou preços</td></tr>
+  </table>
+
+  <h2>5. Objetivos</h2>
+  <ul>
+    <li>Oferecer vitrine digital responsiva com categorias, busca e detalhe de produto.</li>
+    <li>Controlar estoque por variação (tamanho + cor).</li>
+    <li>Permitir carrinho persistente por conta e checkout simulado com Pix ou cartão.</li>
+    <li>Registrar pedidos e baixar estoque de forma transacional.</li>
+    <li>Dar ao administrador uma área de produtos e CRM de clientes.</li>
+    <li>Manter a identidade visual urbana/esportiva da marca.</li>
+  </ul>
+
+  <h2>6. Escopo implementado</h2>
+  <table>
+    <tr><th>Área</th><th>Entrega</th></tr>
+    <tr><td>Conta</td><td>Cadastro, login, logout, sessão segura e CSRF</td></tr>
+    <tr><td>Catálogo</td><td>Home, busca, filtro, detalhe de produto e relacionados</td></tr>
+    <tr><td>Estoque</td><td>Variações de tamanho/cor com quantidade e validação</td></tr>
+    <tr><td>Carrinho</td><td>Persistido no MySQL, um por usuário, com atualização e remoção</td></tr>
+    <tr><td>Checkout</td><td>CEP, frete, Pix e cartão simulados, pedido pendente</td></tr>
+    <tr><td>Pedidos</td><td>Cabeçalho, itens, checkout, preço congelado e baixa de estoque</td></tr>
+    <tr><td>Admin — clientes</td><td>Listagem, busca, filtro, cadastro, edição, status, histórico e pedidos</td></tr>
+    <tr><td>Admin — produtos</td><td>Cadastro com variações, foto, preço, status e histórico de preço</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>7. Fora do escopo</h2>
+  <ul>
+    <li>Aplicativo mobile nativo.</li>
+    <li>Sistema próprio de entrega ou integração com transportadoras.</li>
+    <li>Recomendação por IA e atendimento telefônico.</li>
+    <li>Gateway de pagamento real, processamento de cartão ou provedor Pix.</li>
+    <li>Envio transacional de e-mail/SMS.</li>
+  </ul>
+
+  <h2>8. Roadmap (não implementado)</h2>
+  <ol>
+    <li>Favoritos do cliente.</li>
+    <li>Histórico de pedidos do cliente.</li>
+    <li>Dashboard administrativo com indicadores.</li>
+    <li>CRUD de categorias e marcas.</li>
+    <li>Gestão de status de pedidos.</li>
+    <li>Ajuste de estoque pela área administrativa.</li>
+    <li>Testes automatizados e pipeline de CI.</li>
+    <li>Gateway de pagamento real (somente com aprovação).</li>
+  </ol>
+
+  <h2>9. Métricas de sucesso</h2>
+  <div class="grid">
+    <div class="card"><h3>Compra</h3><p>Cliente navega, escolhe a variação e finaliza um pedido simulado sem erro.</p></div>
+    <div class="card"><h3>Estoque</h3><p>Estoque validado no servidor e atualizado após o pedido.</p></div>
+    <div class="card"><h3>Administração</h3><p>Admin cadastra/edita produto e consulta clientes.</p></div>
+    <div class="card"><h3>Experiência</h3><p>Interface funcional em desktop e mobile.</p></div>
+  </div>
+
+  <h2>10. Premissas e restrições</h2>
+  <ul>
+    <li>Projeto acadêmico, executado localmente no XAMPP.</li>
+    <li>Pagamento apenas demonstrativo; nenhum dado sensível de cartão é persistido.</li>
+    <li>Banco oficial mantido pela equipe com scripts externos.</li>
+    <li>Instalação nova exige o script base e a migration <code>003_admin_crm.sql</code>.</li>
+    <li>Não há suíte de testes automatizados; a validação é manual e documentada.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Observação:</strong> o escopo acima reflete o que está implementado no repositório na data de revisão. Itens do roadmap não devem ser apresentados como prontos.
+  </div>
+
+  <footer>Nu Corre — Escopo do Projeto · Uso acadêmico · Documento gerado a partir de docs/PROJECT_DEFINITION.md</footer>
+</section>
+
+</body>
+</html>

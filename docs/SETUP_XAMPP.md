@@ -1,55 +1,136 @@
-# NuCorre — integração com XAMPP
+# Nu Corre — instalação e execução no XAMPP
 
-## Instalação nova (Windows)
+> Guia de instalação local, configuração e teste manual. Para a área administrativa, veja também [ADMIN_XAMPP.md](ADMIN_XAMPP.md).
 
-1. Extraia o ZIP e coloque a pasta `NuCorre-main` dentro de `C:\xampp\htdocs`. Pode renomeá-la para `NuCorre`.
-2. Abra XAMPP Control Panel e inicie Apache e MySQL.
-3. Abra `http://localhost/phpmyadmin/`. Na página inicial do phpMyAdmin, clique em **Importar**, selecione `database/database.sql`, formato SQL, e execute. Não é necessário criar o banco antes: o script cria `nu_corre`. O arquivo é para instalação nova apenas.
-4. Abra `http://localhost/NuCorre/` (ou `http://localhost/NuCorre-main/` se não renomeou a pasta). Não use Live Server para executar PHP.
-5. Abra a conta no ícone de usuário, cadastre um novo usuário e entre com o e-mail e a senha escolhidos. Os hashes fictícios antigos não são compatíveis com `password_verify` e não fornecem senhas de teste.
+---
 
-## Atualização de 04/12/2026 — front-end novo
+## 1. Requisitos
 
-A base desta entrega é o ZIP novo (commit `cb041dbdba7b1ab8fc81ded3554589b7ae41b541`), com o back-end da integração anterior incorporado. Os 33 arquivos de CSS, JavaScript e assets foram mantidos idênticos ao ZIP novo, inclusive os banners. Home, busca, cards e rodapé também foram mantidos. O campo CEP agora pertence ao mesmo formulário do botão Finalizar a compra, sem mudar a aparência. Pressionar Enter no campo também envia o CEP para cálculo. As operações de carrinho e adição de produto usam redirecionamento após POST para evitar duplicação por atualizar a página.
+| Item | Versão mínima |
+|---|---|
+| XAMPP | Apache + MySQL/MariaDB |
+| PHP | 8.1 ou superior |
+| Extensões PHP | `pdo_mysql`, `mbstring`, `fileinfo` |
+| MySQL | 8.0.16+ |
+| MariaDB | 10.4+ |
+| Navegador | Chrome, Edge, Firefox ou Safari atualizado |
 
-**Se você já instalou a versão integrada anterior e possui as tabelas `checkout_carrinho` e `pedido_checkout`, não precisa importar nenhum SQL.** Faça backup, substitua os arquivos do site pela versão nova (preserve seu `backend/config/database.php` se existir) e use o mesmo banco `nu_corre`. Nenhuma mudança no esquema da integração anterior foi necessária para as novas telas.
+---
 
-## Se já existe o banco original nu_corre
+## 2. Instalação nova
 
-Faça uma exportação/backup no phpMyAdmin antes de qualquer alteração. **Não importe database.sql novamente.** Importe somente `database/migrations/002_integracao_xampp.sql` (cria duas tabelas de checkout e corrige caminhos fictícios das imagens existentes). O script não exclui tabelas, usuários, pedidos ou itens. Se você já alterou o esquema original, confira as chaves e nomes antes da migração. Se não existir administrador ativo, as imagens antigas não serão atualizadas automaticamente.
+1. Copie a pasta do projeto para `C:\xampp\htdocs\NuCorre` (ou renomeie a pasta extraída).
+2. Abra o **XAMPP Control Panel** e inicie **Apache** e **MySQL**.
+3. Abra `http://localhost/phpmyadmin/`.
+4. Na aba **Importar**, importe `database/database.sql` (ele cria o banco `nu_corre`).
+5. Importe em seguida `database/migrations/003_admin_crm.sql` para criar `crm_cliente` e `crm_historico`.
+6. Abra `http://localhost/NuCorre/`.
+7. Cadastre uma conta pela interface e entre com o e-mail e a senha escolhidos.
 
-## Configuração do PHP
+> Não use Live Server. O projeto precisa do PHP rodando no Apache.
 
-O arquivo `backend/config/connection.php` usa os padrões locais de `database.example.php`: localhost, porta 3306, banco nu_corre, usuário root, senha vazia, charset utf8mb4. Se seu XAMPP for diferente, copie `backend/config/database.example.php` para `backend/config/database.php` e ajuste. O arquivo local está no .gitignore. Nunca publique credenciais reais. Verifique se `pdo_mysql` e `mbstring` estão ativos em `php.ini`.
+---
 
-Use PHP 8.1+ e MySQL 8.0.16+ ou MariaDB 10.4+ com InnoDB (versões típicas do XAMPP). A importação e a execução precisam ser verificadas na instalação local: este pacote foi validado com PHP CLI, não com um servidor MySQL/MariaDB em execução.
+## 3. Configuração do PHP e do banco
 
-## O que persiste
+`backend/config/connection.php` usa os padrões locais: `localhost`, porta `3306`, banco `nu_corre`, usuário `root`, senha vazia e charset `utf8mb4`.
 
-- `usuario`: cadastro, e-mail único, senha com `password_hash()`, autenticação via `password_verify()`.
-- `produto`, `produto_variacao`, `categoria`, `marca`: catálogo, preços, disponibilidade e imagens. O layout, banners e posições da home continuam no front; não existe interface administrativa ou de favoritos no ZIP original.
-- `carrinho` e `item_carrinho`: um carrinho por conta, tamanho/cor por variação, quantidades e remoções. Visitantes podem navegar, mas precisam entrar para adicionar/comprar. O carrinho antigo da sessão não é migrado.
-- `checkout_carrinho`: CEP, método selecionado e dados de contato/endereço do checkout por conta.
-- `pedido`, `item_pedido`, `pedido_checkout`: pedido pendente, itens, preços da compra, método, parcelas, frete e dados de checkout. A trigger original baixa o estoque; a transação limpa o carrinho apenas após registrar todos os dados.
-- A sessão PHP guarda identidade e proteção CSRF, não os itens do carrinho. Sair da conta não apaga o carrinho do MySQL.
+Se o seu ambiente for diferente:
 
-O pagamento é somente uma simulação acadêmica. Não transfira dinheiro para o Pix nem digite cartão/CPF reais. O site não envia e-mails nem confirma pagamentos de verdade. Número do cartão, validade, nome impresso e CVV não são persistidos. Para produção, é necessário gateway de pagamento, confirmação por webhook validado, HTTPS, controles de privacidade, limitação de tentativas e credenciais de banco próprias (não root).
+1. Copie `backend/config/database.example.php` para `backend/config/database.php`.
+2. Ajuste host, porta, banco, usuário e senha.
+3. Mantenha `database.php` fora do Git (já está no `.gitignore`).
+4. Confirme que `pdo_mysql` e `mbstring` estão habilitados no `php.ini`.
+5. Reinicie o Apache após alterar o `php.ini`.
 
-## Teste manual no XAMPP
+Nunca publique credenciais reais.
 
-1. Cadastre conta A (ex.: teste-a@example.com), entre, abra um produto com estoque e adicione uma variação. Confira `usuario`, `carrinho`, `item_carrinho` no phpMyAdmin.
-2. Aumente e diminua a quantidade, remova um item, adicione outro, informe CEP e pressione Enter ou clique em Finalizar a compra. Confira `item_carrinho` e `checkout_carrinho`.
-3. Saia pelo ícone de usuário > Sair da conta. Feche e reabra o navegador e entre novamente: o carrinho deve voltar.
-4. Crie conta B: o carrinho deve começar vazio. Entre na conta A: o carrinho anterior deve aparecer. Tente senha errada, e-mail duplicado e quantidade acima do estoque; devem ser rejeitados.
-5. Na conta A, finalize um pedido de teste por Pix ou cartão usando somente dados fictícios. Confira o pedido pendente, itens, checkout, estoque decrementado e carrinho vazio. Recarregar o POST não deve criar outro pedido se o carrinho continuar vazio.
-6. Para conferir o estoque, abra `produto_variacao` antes e depois da finalização. O pedido pendente representa reserva de estoque; não há confirmação financeira. Cancelar um pedido por `UPDATE pedido SET status='cancelado' WHERE cod_pedido=...` devolve o estoque via trigger original (apenas teste no banco local).
+---
 
-Consultas de conferência: `database/testes_integracao.sql` (somente SELECT).
+## 4. Se o banco `nu_corre` já existe
 
-## Validação realizada nesta entrega
+1. Faça backup/exportação no phpMyAdmin **antes** de qualquer alteração.
+2. **Não** importe `database.sql` novamente.
+3. Importe apenas:
+   - `database/migrations/002_integracao_xampp.sql` (tabelas de checkout e ajuste de imagens), se ainda não aplicou;
+   - `database/migrations/003_admin_crm.sql` (tabelas do CRM), se ainda não aplicou.
+4. Preserve `backend/config/database.php` e os arquivos de imagem enviados.
+
+---
+
+## 5. Contas de teste
+
+Os usuários fictícios dos seeds usam hashes antigos e **não servem para login** (`password_verify` não os reconhece). Opções:
+
+- **Cadastrar uma conta pela interface** (recomendado para o professor).
+- Usar um script local de teste fornecido pela equipe, executado apenas no banco de desenvolvimento, para redefinir a senha de um administrador fictício.
+- Promover uma conta de teste já cadastrada, no banco local:
+
+```sql
+UPDATE usuario SET tipo = 'administrador'
+WHERE email = 'seu-email-de-teste@example.com' AND tipo = 'cliente' AND ativo = 1;
+```
+
+> Nunca use esse comando em produção nem promova contas reais de clientes.
+
+---
+
+## 6. O que persiste
+
+| Tabela | Conteúdo |
+|---|---|
+| `usuario` | Cadastro, e-mail único, hash de senha, tipo e status |
+| `produto`, `produto_variacao`, `categoria`, `marca` | Catálogo, preços, variações e estoque |
+| `carrinho`, `item_carrinho` | Um carrinho por conta, variações e quantidades |
+| `checkout_carrinho` | CEP, método e dados de contato do checkout |
+| `pedido`, `item_pedido`, `pedido_checkout` | Pedido pendente, itens, preço congelado, método, parcelas, frete |
+| `crm_cliente`, `crm_historico` | Cidade, VIP e histórico de atendimento |
+| `historico_preco` | Auditoria de alteração de preço |
+| `secao_home`, `secao_home_produto`, `banner` | Conteúdo da home |
+| `favorito` | Reservado para o roadmap (sem interface) |
+
+A sessão PHP guarda apenas identidade e CSRF. Sair da conta **não** apaga o carrinho do MySQL.
+
+> O pagamento é uma simulação acadêmica. Não transfira dinheiro para o Pix nem digite cartão/CPF reais. O site não envia e-mails nem confirma pagamentos.
+
+---
+
+## 7. Roteiro de teste manual
+
+1. Cadastre a conta A, entre, abra um produto com estoque e adicione uma variação.
+2. Confira no phpMyAdmin: `usuario`, `carrinho`, `item_carrinho`.
+3. Aumente/diminua a quantidade, remova um item e adicione outro.
+4. Informe um CEP válido e finalize a compra.
+5. Confira `pedido`, `item_pedido`, `pedido_checkout`, o estoque decrementado e o carrinho vazio.
+6. Saia, feche e reabra o navegador, entre novamente: o carrinho deve voltar.
+7. Crie a conta B: o carrinho deve começar vazio.
+8. Teste senha errada, e-mail duplicado e quantidade acima do estoque.
+9. Entre como administrador e valide o CRM e o cadastro de produtos.
+
+Consultas de conferência: `database/testes_integracao.sql` (somente `SELECT`).
+
+---
+
+## 8. Validação realizada
 
 - 20 arquivos PHP aprovados em `php -l`.
-- Testes HTTP locais: login, cadastro e carrinho visitante renderizados; POST com CSRF inválido recusado (403); tentativa de finalizar sem login redirecionada ao login; banco indisponível retorna 503.
-- Testes de cálculo de frete/total e hash de senha aprovados.
-- Comparação dos arquivos visuais com o ZIP novo aprovada.
-- Não foi possível executar o banco real nesta máquina (sem servidor MySQL/MariaDB e sem extensão PDO MySQL). Faça o roteiro acima no XAMPP.
+- Testes HTTP locais: login, cadastro e carrinho renderizados.
+- POST com CSRF inválido recusado (403).
+- Tentativa de finalizar sem login redirecionada ao login.
+- Banco indisponível retorna 503.
+- Cálculo de frete/total e hash de senha aprovados.
+- Instalação e importação validadas no XAMPP local.
+
+---
+
+## 9. Problemas comuns
+
+| Sintoma | Causa provável | Solução |
+|---|---|---|
+| Página em branco ou erro 500 | PHP/PDO sem extensão ou configuração errada | Ative `pdo_mysql`, confira `database.php` e o log do Apache |
+| Erro 503 | Banco indisponível | Inicie o MySQL e confira o nome do banco |
+| Login sempre inválido | Hash de seed antigo | Cadastre uma conta pela interface |
+| Admin retorna 403 | Conta não é administrador | Use uma conta com `tipo = 'administrador'` |
+| Produto não aparece | `ativo = 0` | Reative no painel administrativo |
+| Imagem de upload falha | Limite do PHP | Reduza a foto ou ajuste `upload_max_filesize`/`post_max_size` |
+| Layout sem estilo | CDN bloqueada | Verifique a internet ou sirva o Bootstrap localmente |

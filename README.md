@@ -1,201 +1,285 @@
-# No Corre
+# Nu Corre
 
-**No Corre** é uma plataforma de vendas online desenvolvida para uma loja de roupas esportivas, com o objetivo de transformar um modelo de vendas realizado principalmente por WhatsApp em uma experiência de compra digital mais organizada, prática e acessível.
+<p align="center">
+  <img src="frontend/assets/images/nu_corre_banner.svg.svg" alt="NuCorre — Vista o seu melhor. Corra mais longe." width="820">
+</p>
 
-O projeto busca facilitar tanto a **gestão da loja** quanto a **experiência de compra dos clientes**, oferecendo recursos para gerenciamento de produtos, estoque, pedidos e usuários.
+<p align="center">
+  <img alt="PHP" src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white">
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.16%2B-4479A1?logo=mysql&logoColor=white">
+  <img alt="Bootstrap" src="https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?logo=bootstrap&logoColor=white">
+  <img alt="XAMPP" src="https://img.shields.io/badge/Ambiente-XAMPP-FB7A24">
+  <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-uso%20acad%C3%AAmico-FCB401">
+</p>
+
+**Nu Corre** é uma plataforma de e-commerce para uma pequena loja de roupas esportivas que vendia pelo WhatsApp. O projeto centraliza catálogo, variações de tamanho e cor, estoque, carrinho, checkout simulado e relacionamento com clientes em uma experiência digital responsiva, com identidade urbana e esportiva.
+
+> **Projeto acadêmico** — desenvolvido para o curso de **Tecnologias em Sistemas para Internet**. Não é uma loja real: o pagamento é demonstrativo e nenhum dado sensível de cartão é armazenado.
 
 ---
 
-## Sobre o Projeto
+## Sumário
 
-A ideia surgiu a partir da necessidade de uma pequena loja de roupas esportivas de expandir suas vendas para o ambiente digital.
+- [Visão geral](#visão-geral)
+- [Funcionalidades](#funcionalidades)
+- [Capturas de tela](#capturas-de-tela)
+- [Stack](#stack)
+- [Arquitetura](#arquitetura)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Instalação e execução](#instalação-e-execução)
+- [Banco de dados](#banco-de-dados)
+- [Segurança](#segurança)
+- [Identidade visual](#identidade-visual)
+- [Documentação](#documentação)
+- [Equipe](#equipe)
+- [Licença](#licença)
 
-Atualmente, processos como divulgação, comunicação com clientes, organização de produtos e controle de estoque podem ser difíceis de administrar manualmente. O **No Corre** foi pensado para centralizar essas atividades em uma única plataforma.
+---
+
+## Visão geral
+
+A loja não tinha um canal próprio para organizar produtos, variações, estoque e pedidos. Divulgação, conferência de disponibilidade e fechamento de venda dependiam de conversas manuais no WhatsApp. O Nu Corre transforma esse fluxo em uma vitrine digital com carrinho persistente, checkout simulado e uma área administrativa para produtos e clientes.
+
+| Persona | Necessidades principais |
+|---|---|
+| Cliente | Encontrar produtos, conferir tamanho/cor/estoque, montar carrinho e finalizar a compra |
+| Administrador | Gerenciar produtos, preços, disponibilidade, clientes e histórico de atendimento |
+| Funcionário | Apoiar a operação da loja, sem permissão para alterar produtos ou preços |
 
 ### Objetivos
 
-* Criar uma loja virtual de roupas esportivas.
-* Facilitar a visualização e compra dos produtos.
-* Organizar produtos por categorias e marcas.
-* Facilitar o gerenciamento do estoque.
-* Centralizar o gerenciamento de pedidos.
-* Oferecer uma área administrativa para a loja.
-
----
-
-## Público-Alvo
-
-O sistema possui dois principais perfis de usuários:
-
-### Administrador
-
-Empreendedores e responsáveis pela loja que precisam de uma plataforma para:
-
-* Cadastrar e gerenciar produtos.
-* Controlar o estoque.
-* Atualizar preços.
-* Organizar categorias e marcas.
-* Gerenciar pedidos e clientes.
-
-### Cliente
-
-Pessoas interessadas em roupas e produtos esportivos que procuram:
-
-* Produtos de boa qualidade.
-* Preços acessíveis.
-* Facilidade para encontrar produtos.
-* Uma experiência de compra simples e prática.
+- Oferecer uma vitrine digital responsiva com categorias, busca e detalhe de produto.
+- Controlar estoque por variação (tamanho + cor).
+- Permitir carrinho persistente por conta e checkout simulado com Pix ou cartão.
+- Registrar pedidos e baixar estoque de forma transacional.
+- Dar ao administrador uma área para produtos e CRM de clientes.
+- Manter a identidade visual urbana/esportiva da marca.
 
 ---
 
 ## Funcionalidades
 
-### Cliente
+### Implementado
 
-* Cadastro e login.
-* Catálogo de produtos.
-* Visualização de detalhes dos produtos.
-* Organização por categorias.
-* Filtro por marcas.
-* Sistema de favoritos.
-* Carrinho de compras.
-* Gerenciamento do carrinho.
-* Visualização de pedidos.
+| Área | O que existe |
+|---|---|
+| Conta | Cadastro, login por e-mail ou nome, logout, sessão com cookie `HttpOnly`/`SameSite=Lax` |
+| Catálogo | Home com carrossel e vitrines, busca textual, filtro por categoria, detalhe com variações |
+| Estoque | Estoque por variação (tamanho + cor), validação no servidor e no banco |
+| Carrinho | Persistido no MySQL, um por usuário, atualização de quantidade e remoção |
+| Checkout | CEP, frete, Pix ou cartão (simulados), registro de pedido pendente |
+| Pedidos | `pedido`, `item_pedido`, `pedido_checkout`; preço congelado e baixa de estoque por trigger |
+| Admin — clientes | Listagem, busca, filtro, cadastro, edição, status (ativo/inativo/VIP), histórico e pedidos |
+| Admin — produtos | Cadastro com variações, foto, preço, status e histórico de preço |
+| Segurança | CSRF em todo POST, prepared statements, escape de saída e validação de papel |
 
-### Administrador
+### Não implementado (roadmap)
 
-* Login administrativo.
-* Dashboard.
-* Cadastro de produtos.
-* Edição de produtos.
-* Exclusão lógica de produtos.
-* Controle de estoque.
-* Atualização de preços.
-* Gerenciamento de categorias.
-* Gerenciamento de marcas.
-* Gerenciamento de pedidos.
-* Gerenciamento de clientes.
+Favoritos, histórico de pedidos do cliente, dashboard administrativo, CRUD de categorias/marcas, gestão de status de pedidos, ajuste de estoque após o cadastro, login social, gateway de pagamento real e envio de e-mail/SMS.
+
+O status detalhado, com critérios de aceite, está em [`docs/REQUISITOS.md`](docs/REQUISITOS.md). O backlog está em [`docs/CRONOGRAMA.md`](docs/CRONOGRAMA.md).
 
 ---
 
-## Banco de Dados
+## Capturas de tela
 
-O sistema utiliza uma estrutura de banco de dados relacional para organizar as principais informações da plataforma.
+| Home (desktop) | Home (mobile) |
+|---|---|
+| ![Home desktop](docs/assets/screenshots/home-desktop.png) | ![Home mobile](docs/assets/screenshots/home-mobile.png) |
 
-### Principais entidades
+| Catálogo | Produto |
+|---|---|
+| ![Catálogo](docs/assets/screenshots/catalogo.png) | ![Produto](docs/assets/screenshots/produto.png) |
 
-* **Usuários**
-* **Produtos**
-* **Categorias**
-* **Marcas**
-* **Pedidos**
-* **Estoque**
-* **Favoritos**
-* **Carrinho**
+| Carrinho | Checkout Pix |
+|---|---|
+| ![Carrinho](docs/assets/screenshots/carrinho-logado.png) | ![Checkout Pix](docs/assets/screenshots/checkout-pix.png) |
 
-### Relacionamentos principais
+| Admin — clientes | Admin — produtos |
+|---|---|
+| ![Admin clientes](docs/assets/screenshots/admin-clientes.png) | ![Admin produtos](docs/assets/screenshots/admin-produtos.png) |
+
+### Fluxo de compra
+
+![Fluxo de compra](docs/assets/gifs/fluxo-compra.gif)
+
+---
+
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Front-end | PHP templates, HTML5, CSS3, Bootstrap 5.3.3 (CDN), JavaScript vanilla |
+| Back-end | PHP 8.1+, PDO |
+| Banco | MySQL 8.0.16+ / MariaDB 10.4+ (InnoDB, utf8mb4) |
+| Ambiente local | XAMPP (Apache + MySQL) |
+| Build | Não há bundler, npm ou etapa de build |
+
+---
+
+## Arquitetura
 
 ```text
-Categoria
-    │
-    └── N Produtos
+Navegador
+  ↓
+frontend/index.php ou frontend/pages/*.php   (markup + estado da página)
+  ↓
+backend/services/*.php                        (regras de negócio, sessão, estoque)
+  ↓
+PDO → MySQL
+```
 
-Marca
-    │
-    └── N Produtos
+- A conexão é centralizada em `backend/config/connection.php` (`nc_get_pdo()`).
+- As regras de negócio ficam em `backend/services/`: catálogo, carrinho/checkout e administração.
+- A sessão guarda identidade, papel e token CSRF; o carrinho fica no MySQL.
+- A área administrativa usa `backend/services/admin_service.php` e `frontend/pages/admin/`.
 
-Usuário
-    │
-    ├── N Pedidos
-    ├── N Favoritos
-    └── 1 Carrinho
+Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) e nos documentos técnicos de [front-end](docs/tecnica/FRONTEND.md), [back-end](docs/tecnica/BACKEND.md) e [banco](docs/tecnica/BANCO_DE_DADOS.md).
 
-Pedido
-    │
-    └── N Produtos
+---
+
+## Estrutura do repositório
+
+```text
+frontend/
+  index.php
+  components/       head, navbar, footer, product_card
+  pages/            páginas do storefront
+  pages/admin/      CRM de clientes e cadastro de produtos
+  css/              styles.css e admin.css
+  js/               main.js
+  assets/           imagens, ícones e banners
+backend/
+  config/           connection.php, database.example.php
+  services/         catalog_service.php, cart_service.php, admin_service.php
+  controllers/      reservado
+  models/           reservado
+database/
+  database.sql      instalação base
+  migrations/       001, 002 e 003
+  seeds/            dados fictícios
+  testes_integracao.sql
+docs/               documentação do projeto
 ```
 
 ---
 
-## Regras de Negócio
+## Instalação e execução
 
-* Apenas administradores podem cadastrar, editar ou gerenciar produtos.
-* Produtos sem estoque não podem ser adicionados à compra.
-* O estoque deve ser atualizado conforme as operações realizadas.
-* Usuários precisam possuir uma conta para acessar funcionalidades específicas.
-* Produtos podem ser desativados sem necessariamente serem removidos do banco de dados.
+### Requisitos
 
----
+- XAMPP com Apache e MySQL
+- PHP 8.1+ com `pdo_mysql` e `mbstring`
+- MySQL 8.0.16+ ou MariaDB 10.4+
+- Navegador moderno
 
-## Tecnologias
+### Passo a passo
 
-As tecnologias utilizadas no projeto incluem:
+1. Copie a pasta do projeto para `C:\xampp\htdocs\NuCorre`.
+2. Inicie **Apache** e **MySQL** no XAMPP Control Panel.
+3. Importe o banco no phpMyAdmin:
+   - instalação nova: importe `database/database.sql`;
+   - depois importe `database/migrations/003_admin_crm.sql` (tabelas do CRM);
+   - se já existe o banco original, importe apenas `002_integracao_xampp.sql` e `003_admin_crm.sql`, **sem** reimportar `database.sql`.
+4. Se necessário, copie `backend/config/database.example.php` para `backend/config/database.php` e ajuste host, porta, banco, usuário e senha.
+5. Abra `http://localhost/NuCorre/`.
+6. Cadastre uma conta pela interface ou use uma conta de teste local fornecida pela equipe.
 
-* **HTML5** — estrutura das páginas.
-* **CSS3** — estilização e responsividade.
-* **JavaScript** — interações e funcionalidades do frontend.
-* **PHP** — desenvolvimento do backend.
-* **MySQL** — banco de dados relacional.
+> Não use Live Server: o projeto depende de PHP no Apache.
 
-> A stack pode ser atualizada conforme o desenvolvimento do projeto.
-
----
-
-## Identidade Visual
-
-A identidade visual do **No Corre** utiliza uma estética urbana e esportiva.
-
-### Paleta de cores
-
-| Cor            | HEX       |
-| -------------- | --------- |
-| Amarelo Corre  | `#FCB401` |
-| Preto          | `#050505` |
-| Branco         | `#FFFFFF` |
-| Cinza Grafite  | `#242424` |
-| Amarelo Escuro | `#D99500` |
-
-### Combinação principal
-
-**Preto + Amarelo + Branco**
-
-A combinação busca transmitir energia, movimento e uma identidade relacionada ao universo esportivo e streetwear.
+Roteiro completo e solução de problemas: [`docs/SETUP_XAMPP.md`](docs/SETUP_XAMPP.md) e [`docs/ADMIN_XAMPP.md`](docs/ADMIN_XAMPP.md).
 
 ---
 
-## 📱 Responsividade
+## Banco de dados
 
-A plataforma foi planejada para funcionar em diferentes tamanhos de tela, proporcionando uma experiência adequada em:
+O banco `nu_corre` possui **18 tabelas**: `usuario`, `categoria`, `marca`, `produto`, `produto_variacao`, `historico_preco`, `secao_home`, `secao_home_produto`, `banner`, `favorito`, `carrinho`, `item_carrinho`, `pedido`, `item_pedido`, `checkout_carrinho`, `pedido_checkout`, `crm_cliente` e `crm_historico`.
 
-* 💻 Desktop
-* 📱 Smartphones
+- Estoque em `produto_variacao.quantidade_estoque`.
+- Preço de compra congelado em `item_pedido.preco_unitario`.
+- Exclusão de produto é lógica (`produto.ativo = false`).
+- Triggers validam administrador, registram histórico de preço, validam estoque, baixam e devolvem estoque.
 
----
+Artefatos:
 
-## Status do Projeto
+- [Dicionário de dados](docs/banco/DICIONARIO_DE_DADOS.md)
+- [MER](docs/banco/MER.md) e [DER em SVG](docs/banco/DER.svg)
+- [Diagrama MySQL em PDF](docs/banco/DIAGRAMA_MYSQL.pdf)
+- [Mapa dos scripts SQL](docs/banco/SCRIPTS_SQL.md) e [dump/restauração](docs/banco/DUMP_E_RESTAURACAO.md)
 
-🟡 **Em desenvolvimento**
-
-O projeto está sendo desenvolvido e novas funcionalidades podem ser adicionadas ao longo das etapas.
-
----
-
-## Resultado Esperado
-
-O **No Corre** busca proporcionar uma experiência de compra online mais simples para os clientes e uma gestão mais organizada para os responsáveis pela loja, reduzindo a dependência de processos manuais e centralizando as principais operações em uma única plataforma.
+![DER](docs/banco/DER.png)
 
 ---
 
-## Projeto Acadêmico
+## Segurança
 
-Projeto desenvolvido como parte das atividades acadêmicas do curso de **Tecnologias em Sistemas para Internet**.
+- PDO com prepared statements.
+- `password_hash()` / `password_verify()`.
+- CSRF em todos os POST.
+- Escape de saída com `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`.
+- Validação de papel no servidor (`nc_admin_require()`).
+- Upload de imagem limitado a JPG/PNG/WebP, 5 MB e 6000 px por lado.
+- Nenhum número de cartão, CVV ou validade é persistido.
+- `backend/config/database.php` é local e não deve ser versionado.
 
-**No Corre — Encontre seu ritmo.**
+---
 
-## Integração local com XAMPP
+## Identidade visual
 
-Consulte [docs/SETUP_XAMPP.md](docs/SETUP_XAMPP.md) para instalação, migração do banco original e roteiro de testes.
+Estética urbana/esportiva: preto profundo, amarelo de energia e branco de contraste.
 
-## Atualização do front-end (04/12/2026)
+| Token | HEX | Aplicação |
+|---|---|---|
+| Amarelo Corre | `#FCB401` | Destaques, botões e ícones |
+| Preto | `#050505` | Fundo principal |
+| Branco | `#FFFFFF` | Texto e contraste |
+| Cinza Grafite | `#242424` | Cards e superfícies |
+| Amarelo Escuro | `#D99500` | Hover e variações |
 
-Esta versão incorpora o novo front-end ao back-end persistente. Se já instalou a integração anterior, mantenha seu banco `nu_corre` e apenas substitua os arquivos, preservando a configuração local. Veja [docs/SETUP_XAMPP.md](docs/SETUP_XAMPP.md).
+Tipografia: **Bangers** (marca), **Anton** (títulos), **Montserrat** (textos e botões).
+
+O guia completo está em [`docs/IDENTIDADE_VISUAL.md`](docs/IDENTIDADE_VISUAL.md) e no [PDF do guia de design](docs/artefatos/NuCorre_Guia_de_Design_e_Identidade_Visual.pdf).
+
+---
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [Índice da documentação](docs/README.md) | Mapa de todos os documentos e da rubrica |
+| [Escopo do projeto](docs/PROJECT_DEFINITION.md) | Visão, problema, público e escopo |
+| [Requisitos](docs/REQUISITOS.md) | RF, RNF, RN e rastreabilidade |
+| [Cronograma](docs/CRONOGRAMA.md) | Linha do tempo, Gantt e backlog |
+| [Arquitetura](docs/ARQUITETURA.md) | Fluxo e camadas do sistema |
+| [Front-end](docs/tecnica/FRONTEND.md) | Componentes, páginas e JavaScript |
+| [Back-end](docs/tecnica/BACKEND.md) | Serviços, sessão, CSRF e checkout |
+| [Banco de dados](docs/tecnica/BANCO_DE_DADOS.md) | Modelo, triggers e integridade |
+| [Dicionário de dados](docs/banco/DICIONARIO_DE_DADOS.md) | Todas as tabelas e colunas |
+| [Setup XAMPP](docs/SETUP_XAMPP.md) | Instalação e testes manuais |
+| [Administração](docs/ADMIN_XAMPP.md) | CRM e cadastro de produtos |
+| [AGENTS.md](AGENTS.md) | PRD, documento técnico e backlog para agentes |
+
+---
+
+## Equipe
+
+| Nome | GitHub | Responsabilidade |
+|---|---|---|
+| Matheus Gomes Galvão | [Gomes4534](https://github.com/Gomes4534) | Gestão e design |
+| Gabriel Silva Santos | [SANT0XX](https://github.com/SANT0XX) | Back-end |
+| Vitor Silva Costa | [VitorCosta2808](https://github.com/VitorCosta2808) | Front-end |
+
+- Repositório: <https://github.com/senac-projeto-nucorre/NuCorre>
+- Organização: <https://github.com/senac-projeto-nucorre>
+- Figma: <https://www.figma.com/design/ZG4zLBUuGAgN3VFK4qVqpQ/Projeto-Integrador---Nu-Corre>
+- Board: <https://trello.com/b/iv0gL6Y7>
+
+---
+
+## Licença
+
+Projeto de **uso acadêmico**, desenvolvido como atividade do curso de Tecnologias em Sistemas para Internet. Uso comercial, redistribuição como produto ou implantação em produção exigem autorização da equipe e revisão de segurança.
+
+---
+
+**Nu Corre — Encontre seu ritmo.**
