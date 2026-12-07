@@ -18,6 +18,7 @@
 | Ler sobre o front-end | [tecnica/FRONTEND.md](tecnica/FRONTEND.md) |
 | Ler sobre o back-end | [tecnica/BACKEND.md](tecnica/BACKEND.md) |
 | Ler sobre o banco | [tecnica/BANCO_DE_DADOS.md](tecnica/BANCO_DE_DADOS.md) |
+| Ver o schema (DDL) | [banco/SCHEMA.md](banco/SCHEMA.md) |
 | Ver tabelas e colunas | [banco/DICIONARIO_DE_DADOS.md](banco/DICIONARIO_DE_DADOS.md) |
 | Ver o modelo relacional | [banco/MER.md](banco/MER.md) e [banco/DER.svg](banco/DER.svg) |
 | Saber quais scripts SQL existem | [banco/SCRIPTS_SQL.md](banco/SCRIPTS_SQL.md) |
@@ -38,6 +39,7 @@
 | Cronograma do projeto (XLSX) | [artefatos/NuCorre_Cronograma_do_Projeto.xlsx](artefatos/NuCorre_Cronograma_do_Projeto.xlsx) |
 | Guia de design e identidade visual (PDF) | [artefatos/NuCorre_Guia_de_Design_e_Identidade_Visual.pdf](artefatos/NuCorre_Guia_de_Design_e_Identidade_Visual.pdf) |
 | Diagrama do banco (PDF) | [banco/DIAGRAMA_MYSQL.pdf](banco/DIAGRAMA_MYSQL.pdf) |
+| Schema (DDL) | [banco/SCHEMA.md](banco/SCHEMA.md) |
 | DER (SVG/PNG) | [banco/DER.svg](banco/DER.svg) · [banco/DER.png](banco/DER.png) |
 | Screenshots | [assets/screenshots/](assets/screenshots/) |
 | GIF do fluxo de compra | [assets/gifs/fluxo-compra.gif](assets/gifs/fluxo-compra.gif) |

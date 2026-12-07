@@ -18,7 +18,7 @@ secao_home, secao_home_produto, banner, favorito, carrinho, item_carrinho,
 pedido, item_pedido, checkout_carrinho, pedido_checkout, crm_cliente, crm_historico
 ```
 
-O dicionário completo está em [../banco/DICIONARIO_DE_DADOS.md](../banco/DICIONARIO_DE_DADOS.md).
+O schema (DDL) está em [../banco/SCHEMA.md](../banco/SCHEMA.md) e o dicionário completo em [../banco/DICIONARIO_DE_DADOS.md](../banco/DICIONARIO_DE_DADOS.md).
 
 ---
 
